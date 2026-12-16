@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#140807">
+<meta name="theme-color" content="#060E18">
 <meta name="color-scheme" content="light">
 <title>June's Art Nail — Full Service Nail Salon · Lodi, NJ</title>
 <meta name="description" content="June's Art Nail — a full-service nail salon in Lodi, NJ. Manicures, pedicures, and waxing. 441 Passaic Ave, Lodi, NJ 07644. Open Mon–Sat, walk-ins welcome. Call (973) 778-4494.">
@@ -16,41 +16,38 @@
 <style>
 :root{
   /* ---- the sky: ONE continuous canvas for the whole page ----
-     --sky-a/--sky-b are rewritten on scroll as the day progresses. Every stop is
-     kept high-luminance on purpose, so dark ink text can never lose contrast. */
-  /* the season opens on late-summer gold and deepens to persimmon at the bottom */
-  --sky-a:#FCE8C6; --sky-b:#FADBB4;
+     --sky-a/--sky-b are rewritten on scroll, from a bright snowy morning down to
+     a soft lilac winter dusk. Every stop is kept high-luminance on purpose, so
+     dark ink text can never lose contrast. */
+  --sky-a:#F4F6F7; --sky-b:#ECF1F4;
 
   /* ---- ink: dark-on-light everywhere (the legibility guarantee) ---- */
-  /* --muted is deliberately dark: it must stay ≥4.5:1 even where a paragraph
-     passes directly over the sun disc or the deepest persimmon sky. */
-  --ink:#2A1A12; --ink-soft:#4A362A; --muted:#553F31;
-  /* hairlines are finer than default UI borders — at this weight a rule reads as
-     a printed hairline rather than a box edge */
-  --line:rgba(58,32,18,.13); --line-soft:rgba(58,32,18,.07);
-  --line-strong:rgba(58,32,18,.24);
-  /* layered shadows: a tight contact shadow plus a wide ambient one, the way
-     real light falls. Tinted toward bark, not neutral gray. */
-  --lift-1:0 1px 2px rgba(58,32,18,.05),0 8px 24px -12px rgba(58,32,18,.14);
-  --lift-2:0 1px 2px rgba(58,32,18,.06),0 18px 48px -20px rgba(58,32,18,.2);
-  --lift-3:0 2px 4px rgba(58,32,18,.06),0 34px 80px -28px rgba(58,32,18,.28);
+  /* --muted is deliberately dark: it must stay >=4.5:1 even over the sun disc
+     and the deepest dusk sky. Ink is a pine-black, not neutral. */
+  --ink:#16231D; --ink-soft:#2F3D36; --muted:#45524B;
+  --line:rgba(16,34,28,.13); --line-soft:rgba(16,34,28,.07);
+  --line-strong:rgba(16,34,28,.24);
+  /* layered shadows: a tight contact shadow plus a wide ambient one, tinted
+     toward pine rather than neutral gray. */
+  --lift-1:0 1px 2px rgba(16,34,28,.05),0 8px 24px -12px rgba(16,34,28,.14);
+  --lift-2:0 1px 2px rgba(16,34,28,.06),0 18px 48px -20px rgba(16,34,28,.2);
+  --lift-3:0 2px 4px rgba(16,34,28,.06),0 34px 80px -28px rgba(16,34,28,.28);
 
-  /* ---- the autumn palette ----
-     Graphic colours: bars, dots, rules, leaves. Each has an -ink partner that
+  /* ---- the holiday palette ----
+     Graphic colours: bars, dots, rules, ornaments. Each has an -ink partner that
      clears 4.5:1 on the deepest sky for anything carrying small text. */
-  --maple:#B4441F; --pumpkin:#D9772B; --cranberry:#8E2C3A; --moss:#6F7A3A;
-  --gold:#D9A534; --bark:#6E3F24;
-  --maple-ink:#8C3115; --pumpkin-ink:#7E3D0D; --cranberry-ink:#7C2433; --moss-ink:#4B5522;
-  --bark-ink:#6E3F24;
-  /* a pale harvest amber for type on the night footer */
-  --harvest:#F2C48D;
+  --holly:#C0322A; --pine:#2E6B4A; --gold:#C9962B; --berry:#8E1F2F; --frost:#A9C2D3;
+  --bark:#5A3A24;
+  --holly-ink:#A12720; --pine-ink:#1F5139; --gold-ink:#7A5712; --berry-ink:#7C1B29;
+  /* a pale tinsel gold for type on the night footer */
+  --tinsel:#F3D58F;
 
   /* ---- roles ---- */
-  --accent:var(--maple); --accent-deep:var(--maple-ink);
-  --wash:rgba(217,119,43,.09);    /* a warm pumpkin hover wash */
+  --accent:var(--holly); --accent-deep:var(--holly-ink);
+  --wash:rgba(192,50,42,.06);     /* a faint holly hover wash */
 
-  /* ---- night: the footer only — a cold autumn night after the leaves fall ---- */
-  --night:#1E130D;
+  /* ---- night: the footer only — a snowy winter night ---- */
+  --night:#0B1622;
 
   --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",Arial,sans-serif;
   /* motion: expensive things decelerate slowly and never overshoot */
@@ -92,7 +89,7 @@ h1 em,h2 em,.hero h1 em,h2.title em{font-variation-settings:"opsz" 144,"SOFT" 34
   opacity:.95}
 /* one faint halo — the only flourish, and it stays under the text */
 .sun::after{content:"";position:absolute;inset:-105%;border-radius:50%;
-  background:radial-gradient(circle,rgba(217,119,43,.13),transparent 64%)}
+  background:radial-gradient(circle,rgba(201,150,43,.10),transparent 64%)}
 @media (prefers-reduced-motion: reduce){.sun{transition:none}}
 img,svg{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -147,28 +144,24 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
    would ship every section heading displaced 105% and clipped out of view. */
 .motion-ok .reveal:not(.in) .titlemask>span{transform:translateY(105%);opacity:0}
 
-/* ============ branches: the leaves that turn ============
-   Autumn branches in the gutters, drawn in the same idiom as the painted
-   stroke: every stem carries pathLength="100", so one dash length draws them
-   all uniformly. The leaves (.lf) are filled shapes whose colour JS sets from
-   the season — green at the top of the page, gold, pumpkin, maple red, and
-   finally brown by the footer. Each leaf has its own small offset (data-o), so
-   a branch never turns all at once: the outer leaves go first, like a real tree.
+/* ============ holly & evergreen: the botanicals ============
+   Self-drawing line work in the same idiom as the painted stroke: every stem
+   carries pathLength="100", so one dash length draws them all. Holly leaves
+   and berries (.lf) are filled shapes that unfold once the stem is drawn.
    Purely decorative: aria-hidden, pointer-events:none, behind all content. */
 .botanical{position:absolute;pointer-events:none;z-index:0;
   width:var(--bot-w,150px);opacity:var(--bot-o,.85)}
 .botanical svg{width:100%;height:auto;overflow:visible;display:block}
 .botanical path,.botanical circle{
-  fill:none;stroke:var(--bot,var(--bark));
+  fill:none;stroke:var(--bot,var(--pine));
   stroke-width:var(--bot-sw,2.2);stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:100;stroke-dashoffset:0;
   transition:stroke-dashoffset 1.7s var(--ease)}
-/* leaves: filled, no stroke; their colour eases between season frames */
-.botanical .lf{fill:var(--leaf-now,#C4A33A);stroke:none;
+.botanical .lf{fill:var(--lf,var(--pine));stroke:none;
   transform-box:fill-box;transform-origin:50% 100%;
-  transition:fill .5s linear,opacity .9s var(--ease-lux),transform 1.1s var(--ease-lux)}
-.botanical .lf-line{fill:var(--leaf-now,#C4A33A);fill-opacity:.22;
-  transition:stroke-dashoffset 2.2s var(--ease),fill .5s linear,fill-opacity 1.2s var(--ease) 1.2s}
+  transition:opacity .9s var(--ease-lux),transform 1.1s var(--ease-lux)}
+.botanical .lf.berry{--lf:var(--holly);transform-origin:50% 50%}
+.botanical .lf.dark{--lf:#24583C}
 /* Armed via .motion-ok, which JS adds ONLY while the document is actually
    visible. CSS transitions do not advance in a hidden or prerendered tab, so
    gating on anime-ready alone would ship these permanently invisible. Unarmed =
@@ -176,57 +169,38 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
 .motion-ok .botanical{opacity:0;transition:opacity 1s var(--ease)}
 .motion-ok .botanical:not(.in) path,.motion-ok .botanical:not(.in) circle{stroke-dashoffset:100}
 .motion-ok .botanical:not(.in) .lf{opacity:0;transform:scale(.35) rotate(-18deg)}
-.motion-ok .botanical:not(.in) .lf-line{fill-opacity:0}
 .motion-ok .botanical.in{opacity:var(--bot-o,.85)}
-/* a stagger so a branch grows stem-first, then its leaves unfold */
+/* a stagger so a sprig grows stem-first, then its leaves unfold */
 .botanical .d2{transition-delay:.28s}.botanical .d3{transition-delay:.52s}
 .botanical .d4{transition-delay:.74s}.botanical .d5{transition-delay:.95s}
 @media (prefers-reduced-motion: reduce){
   .botanical,.botanical path,.botanical circle,.botanical .lf{transition:none}
 }
-/* placements — all in margins/gutters, clear of the text column */
-.b-hero-l{left:2vw;bottom:13vh;--bot-w:clamp(110px,12.5vw,196px)}
-.b-hero-r{right:2vw;bottom:11vh;--bot-w:clamp(110px,12.5vw,196px);transform:scaleX(-1)}
-.b-intro{right:1vw;top:8%;--bot-w:clamp(84px,8vw,124px);--bot:var(--bark);--bot-o:.7;--bot-sw:1.4}
-/* Gutter decorations need a gutter. The content column caps at 1180px, so below
-   ~1240px there is none and these would cross the copy — measured, not guessed. */
-.b-intro{display:none}
-@media(min-width:1240px){.b-intro{display:block}}
-/* the visit twig only appears where there is real gutter beside the 1180px
-   content column; below that it would cross the copy, so it is dropped */
-.b-visit{left:0;bottom:3%;--bot-w:clamp(80px,7vw,116px);--bot-o:.8;display:none}
-@media(min-width:1240px){.b-visit{display:block}}
-/* on small screens the gutters vanish — shrink, soften, and drop the crowded ones */
-@media(max-width:860px){
-  .b-hero-l,.b-hero-r{--bot-w:78px;--bot-o:.55;bottom:9vh}
-}
-@media(max-width:560px){.b-hero-r{display:none}}
+/* placements — all in margins/gutters, clear of the text column. The content
+   column caps at 1180px, so below ~1240px there is no gutter and these drop. */
+.b-intro{right:1.5vw;top:7%;--bot-w:clamp(104px,9vw,150px);--bot-o:.95;--bot-sw:1.8;display:none}
+.b-visit{left:0;bottom:3%;--bot-w:clamp(80px,7vw,116px);--bot-o:.9;--bot:var(--bark);display:none}
+@media(min-width:1240px){.b-intro,.b-visit{display:block}}
 
-/* ============ falling leaves ============
-   A handful of leaves drifting down behind everything, slowly — the pace is the
-   point. Each one ripens while it falls (green → gold → pumpkin → red → brown),
-   so the colour change is visible even if nobody scrolls. Built by JS only when
-   motion is welcome; with reduced motion the layer simply stays empty.
-   Transform-only animation on ~14 small nodes: compositor work, no layout. */
-.leaves{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.leaf{position:absolute;top:0;left:var(--x);width:var(--s);aspect-ratio:1;
-  opacity:var(--o,.6);will-change:transform;
-  animation:leaf-fall var(--d) linear var(--dl) infinite}
-.leaf svg{width:100%;height:100%;overflow:visible;
-  animation:leaf-sway var(--sw) ease-in-out var(--dl) infinite alternate,
-            leaf-ripen var(--d) linear var(--dl) infinite}
-@keyframes leaf-fall{
-  from{transform:translate3d(0,-12vh,0)}
-  to{transform:translate3d(var(--dx),112vh,0)}}
-/* the sway is a pendulum with a little tumble on the X axis, like a real leaf
-   rocking side to side rather than spinning */
-@keyframes leaf-sway{
-  from{transform:translateX(calc(var(--amp) * -1)) rotate(calc(var(--r) * -1)) rotateX(0deg)}
-  to{transform:translateX(var(--amp)) rotate(var(--r)) rotateX(55deg)}}
-@keyframes leaf-ripen{
-  0%{fill:#8E9B3F} 22%{fill:#C4A33A} 42%{fill:#E0A030}
-  60%{fill:#DB7A2C} 78%{fill:#C04A26} 90%{fill:#9A3328} 100%{fill:#7A4228}}
-@media (prefers-reduced-motion: reduce){.leaves{display:none}}
+/* ============ snow ============
+   A slow snowfall behind everything. Most flakes are soft dots; every fifth is
+   a six-armed crystal that turns as it falls. On the light sky the flakes are a
+   frosted blue so they read as snow; in the dark hero they are white. Built by
+   JS only when motion is welcome. Transform-only animation: compositor work. */
+.snow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:0;left:var(--x);width:var(--s);aspect-ratio:1;
+  opacity:var(--o,.5);will-change:transform;color:var(--flake,#9FB8CA);
+  animation:snow-fall var(--d) linear var(--dl) infinite}
+.flake i,.flake svg{display:block;width:100%;height:100%;overflow:visible;
+  animation:snow-sway var(--sw) ease-in-out var(--dl) infinite alternate}
+.flake i{border-radius:50%;background:currentColor}
+@keyframes snow-fall{
+  from{transform:translate3d(0,-8vh,0)}
+  to{transform:translate3d(var(--dx),108vh,0)}}
+@keyframes snow-sway{
+  from{transform:translateX(calc(var(--amp) * -1)) rotate(calc(var(--r) * -1))}
+  to{transform:translateX(var(--amp)) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce){.snow{display:none}}
 
 /* The wipe is the hover; the press is a separate, much faster acknowledgement.
    Feedback under ~120ms reads as instant — the button feels mechanical rather
@@ -234,7 +208,7 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:.7em;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;
   padding:1.15em 2.6em;border-radius:2px;border:1px solid var(--ink);color:#fff;background:var(--ink);
   position:relative;overflow:hidden;cursor:pointer;
-  box-shadow:0 0 0 rgba(58,32,18,0);
+  box-shadow:0 0 0 rgba(16,34,28,0);
   transition:color .34s var(--ease-lux),border-color .34s var(--ease-lux),
              box-shadow .34s var(--ease-lux),transform .1s var(--ease-lux)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--accent);
@@ -275,7 +249,7 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
   border-radius:var(--gr,14px);
   -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%);
   backdrop-filter:blur(var(--glass-blur)) saturate(165%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 40px -24px rgba(58,32,18,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 40px -24px rgba(16,34,28,.45);
   /* the sheen position eases toward the pointer instead of snapping */
   transition:--mx .35s var(--ease),--my .35s var(--ease)}
 /* children ride above the sheen layer */
@@ -319,7 +293,7 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
 /* ---- the voucher: a quiet white panel, the offer's anchor ---- */
 .voucher{background:rgba(255,250,240,.74);border:1px solid var(--line);border-radius:4px;
   -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);
-  padding:clamp(1.6rem,2.4vw,2.1rem);box-shadow:0 18px 44px -30px rgba(58,32,18,.35)}
+  padding:clamp(1.6rem,2.4vw,2.1rem);box-shadow:0 18px 44px -30px rgba(16,34,28,.35)}
 .voucher-val{display:flex;align-items:baseline;gap:.55rem;
   padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
 /* deliberately smaller than the headline — the claim leads, the number supports */
@@ -378,7 +352,7 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
 .piece.p1{--tilt:-1deg;background:#FFFAF1;border:1px solid var(--line)}
 .piece.p2{--tilt:.8deg;background:#FFFAF1;border:1px solid var(--line)}
 .piece.p3{--tilt:-.6deg;background:#FFFAF1;border:1px solid var(--line)}
-.piece.p3 figcaption span{color:var(--cranberry-ink)}
+.piece.p3 figcaption span{color:var(--berry-ink)}
 .piece .frame{position:relative;border-radius:4px;overflow:hidden}
 /* The source photos are near-square (1.28 / 1.29 / 1.11). A 5:4 frame cropped
    them into wide strips; a square frame shows almost the whole picture.
@@ -392,10 +366,10 @@ h2.title em{font-style:italic;font-weight:300;color:var(--accent)}
   background:linear-gradient(115deg,rgba(255,255,255,.32),transparent 30%,transparent 72%,rgba(255,255,255,.14));pointer-events:none}
 .piece figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem;padding:0 .2rem}
 .piece figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15rem;color:var(--ink)}
-.piece figcaption span{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--maple-ink)}
-.piece.p2 figcaption span{color:var(--moss-ink)}
+.piece figcaption span{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--holly-ink)}
+.piece.p2 figcaption span{color:var(--pine-ink)}
 .work-note{margin-top:2.2rem;color:var(--ink-soft);font-size:.92rem;display:flex;align-items:center;gap:.8em}
-.work-note::before{content:"";width:26px;height:1.5px;background:var(--pumpkin)}
+.work-note::before{content:"";width:26px;height:1.5px;background:var(--holly)}
 @media(max-width:980px){.work-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.work-grid{grid-template-columns:1fr}}
 
@@ -407,12 +381,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:cent
   padding:1.05rem 5vw;background:transparent;border-bottom:1px solid transparent;
   transition:background .4s,border-color .4s,padding .4s}
 /* the nav is ink-on-sky throughout — no light/dark inversion to manage */
-nav.scrolled{background:rgba(253,243,225,.7);
+nav.scrolled{background:rgba(246,248,250,.72);
   -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
   border-color:var(--line);padding:.75rem 5vw;
-  box-shadow:0 8px 26px -20px rgba(58,32,18,.35)}
+  box-shadow:0 8px 26px -20px rgba(16,34,28,.35)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  nav.scrolled{background:rgba(253,243,225,.97)}
+  nav.scrolled{background:rgba(246,248,250,.97)}
 }
 /* the wordmark follows the business card: a small italic "June's" tucked above
    a larger italic "Art Nail", with "Full Service" as the descriptor */
@@ -426,7 +400,7 @@ nav.scrolled{background:rgba(253,243,225,.7);
   color:var(--muted);text-transform:uppercase;align-self:center;
   padding-left:.85rem;border-left:1px solid var(--line)}
 footer .word-lock b{color:#FFF6EA}
-footer .word-lock em{color:var(--harvest)}
+footer .word-lock em{color:var(--tinsel)}
 footer .word small{color:rgba(255,255,255,.6);border-left-color:rgba(255,255,255,.2)}
 @media(max-width:620px){.word small{display:none}}
 .nav-links{display:flex;gap:2.3rem;align-items:center;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
@@ -476,7 +450,7 @@ footer .word small{color:rgba(255,255,255,.6);border-left-color:rgba(255,255,255
 .ticker .row{display:flex;gap:3.2rem;width:max-content;animation:tick 30s linear infinite}
 .ticker span{font-family:var(--serif);font-style:italic;font-weight:340;font-size:1.05rem;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:3.2rem}
 .ticker b{font-family:var(--sans);font-style:normal;font-weight:600;font-size:.6rem;letter-spacing:.3em;color:var(--accent)}
-.ticker b.c1{color:var(--gold)}.ticker b.c2{color:var(--pumpkin)}.ticker b.c3{color:var(--moss)}
+.ticker b.c1{color:var(--gold)}.ticker b.c2{color:var(--holly)}.ticker b.c3{color:var(--pine)}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.hero-scroll .ln::after{animation:none}}
 
@@ -565,7 +539,7 @@ footer{background:var(--night);color:#fff;padding:3rem 0 2.4rem;position:relativ
 .foot .word{font-size:16px}
 .foot-links{display:flex;flex-wrap:wrap;gap:.7rem 2rem;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
 .foot-links a{display:inline-block;padding:.2rem 0;opacity:.75;transition:opacity .3s,color .3s}
-.foot-links a:hover{opacity:1;color:var(--harvest)}
+.foot-links a:hover{opacity:1;color:var(--tinsel)}
 .legal{margin-top:2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:rgba(255,255,255,.62)}
 
 @media (prefers-reduced-motion: reduce){
@@ -581,257 +555,257 @@ footer{background:var(--night);color:#fff;padding:3rem 0 2.4rem;position:relativ
   .word{font-size:16px}.word small{display:none}
 }
 /* =====================================================================
-   HARVEST — the second fall layer.
-   The page now alternates worlds the way a real fall week does: a dark
-   harvest dusk (hero), a pumpkin band, a chalkboard (the Wednesday special),
-   warm paper and flannel through the middle, a notebook page for the hours,
-   and a cold night with pumpkins on the step. Back-to-school details (books,
-   an apple, a pencil for a progress bar, index cards, tape) sit alongside.
+   HOLIDAY — the Christmas layer.
+   The page runs as a string of winter scenes: a snowy night with a lit tree
+   and a snowman family (hero), a holly-red band with a candy-cane edge, a
+   pine-green holiday card in a gold foil frame (the Wednesday special), red
+   and green plaid through the middle, a cup of cocoa, a holiday-card hours
+   list, and a snowy night footer with a snowman on the step. Strings of
+   lights trim the hero and the footer. Lift this block out after the season.
    ===================================================================== */
 :root{
-  --hand:"Homemade Apple","Segoe Script",cursive;   /* the teacher's handwriting */
-  --cream:#FBEBD3; --glow:#F29A4A; --ember:#E0702A;
-  --chalk:#F3EFE6; --chalk-gold:#F5C77E; --chalk-orange:#F5A45C;
-  --board:#1E2A24;
-  --paper:#FFFDF6; --rule:rgba(80,120,180,.24); --margin:rgba(200,60,50,.5);
-  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .12  0 0 0 0 .06  0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --chalkdust:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --hand:"Homemade Apple","Segoe Script",cursive;   /* the gift-tag handwriting */
+  --cream:#F6F1E6; --glow:#F2C66D; --rosy:#F4A59C; --snowlit:#F4F7FA;
+  --card:#173A2A; --paper:#FFFDF7;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .14  0 0 0 0 .12  0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --dust:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 /* paper grain over the whole sky — tactile, like card stock */
-.sky::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.09;mix-blend-mode:multiply}
+.sky::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.07;mix-blend-mode:multiply}
 
-/* ---------- the pencil: scroll progress, sharpened ---------- */
-.progress{height:7px;opacity:0;transition:opacity .35s var(--ease-lux);
-  background:linear-gradient(180deg,#F9D25C 0 34%,#EDB63B 34% 67%,#D99E2B 67%);
-  box-shadow:0 1px 3px rgba(58,32,18,.25)}
-.progress::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
-  background:linear-gradient(90deg,#E98A8A 0 9px,#CFC8BA 9px 12px,#A9A296 12px 13px,#CFC8BA 13px 16px)}
-.progress::after{content:"";position:absolute;right:-15px;top:0;width:15px;height:7px;
-  background:linear-gradient(90deg,#F0D3A8 0 10px,#3A2A20 10px);
-  clip-path:polygon(0 0,100% 50%,0 100%)}
+/* ---------- the candy cane: scroll progress ---------- */
+.progress{height:6px;opacity:0;transition:opacity .35s var(--ease-lux);
+  background:repeating-linear-gradient(-45deg,#C0322A 0 7px,#FFF8F2 7px 14px);
+  border-radius:0 3px 3px 0;box-shadow:0 1px 3px rgba(16,34,28,.25)}
 
 /* ---------- nav over the dark hero ---------- */
 nav.on-dark .word-lock b{color:var(--cream)}
 nav.on-dark .word-lock em{color:var(--glow)}
-nav.on-dark .word small{color:rgba(251,235,211,.62);border-left-color:rgba(251,235,211,.22)}
+nav.on-dark .word small{color:rgba(246,241,230,.62);border-left-color:rgba(246,241,230,.22)}
 nav.on-dark .nav-links{color:var(--cream)}
 nav.on-dark .nav-links a:not(.callpill):hover{color:var(--glow)}
 nav.on-dark .nav-links a:not(.callpill)::after{background:var(--glow)}
-nav.on-dark .callpill{border-color:rgba(251,235,211,.42)}
-nav.on-dark .callpill:hover{background:var(--glow);border-color:var(--glow);color:#2A1A12}
-nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,.1);
+nav.on-dark .callpill{border-color:rgba(246,241,230,.42)}
+nav.on-dark .callpill:hover{background:var(--glow);border-color:var(--glow);color:#16231D}
+nav.on-dark.scrolled{background:rgba(7,17,28,.6);border-color:rgba(246,241,230,.1);
   box-shadow:0 8px 26px -18px rgba(0,0,0,.6)}
 
-/* ---------- hero: harvest dusk ---------- */
+/* ---------- hero: a snowy Christmas night ---------- */
 .hero{isolation:isolate;overflow:hidden;color:var(--cream)}
 .hero-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(130% 62% at 50% 112%,rgba(240,128,44,.62),rgba(196,76,24,.28) 42%,transparent 72%),
-    linear-gradient(180deg,#140807 0%,#261009 34%,#461a0e 66%,#6E2911 100%)}
+    radial-gradient(120% 55% at 50% 112%,rgba(242,198,109,.22),rgba(120,150,190,.12) 45%,transparent 72%),
+    linear-gradient(180deg,#060E18 0%,#0B1A2A 36%,#13293F 70%,#1D3A55 100%)}
 /* a scatter of stars in the upper sky; they breathe, they don't blink */
 .hero-sky::before{content:"";position:absolute;inset:0 0 45% 0;
   background-image:
-    radial-gradient(1.4px 1.4px at 12% 22%,#FFF3DC 99%,transparent),
-    radial-gradient(1px 1px at 27% 12%,#FFF3DC 99%,transparent),
-    radial-gradient(1.6px 1.6px at 41% 30%,#FFE8C2 99%,transparent),
-    radial-gradient(1px 1px at 58% 9%,#FFF3DC 99%,transparent),
-    radial-gradient(1.2px 1.2px at 66% 34%,#FFF3DC 99%,transparent),
-    radial-gradient(1.5px 1.5px at 84% 44%,#FFE8C2 99%,transparent),
-    radial-gradient(1px 1px at 91% 16%,#FFF3DC 99%,transparent),
-    radial-gradient(1.2px 1.2px at 6% 48%,#FFF3DC 99%,transparent),
-    radial-gradient(1px 1px at 35% 52%,#FFF3DC 99%,transparent),
-    radial-gradient(1.3px 1.3px at 74% 58%,#FFF3DC 99%,transparent);
+    radial-gradient(1.4px 1.4px at 12% 22%,#F4F7FF 99%,transparent),
+    radial-gradient(1px 1px at 27% 12%,#F4F7FF 99%,transparent),
+    radial-gradient(1.6px 1.6px at 41% 30%,#FFF1CC 99%,transparent),
+    radial-gradient(1px 1px at 58% 9%,#F4F7FF 99%,transparent),
+    radial-gradient(1.2px 1.2px at 66% 34%,#F4F7FF 99%,transparent),
+    radial-gradient(1.5px 1.5px at 84% 44%,#FFF1CC 99%,transparent),
+    radial-gradient(1px 1px at 91% 16%,#F4F7FF 99%,transparent),
+    radial-gradient(1.2px 1.2px at 6% 48%,#F4F7FF 99%,transparent),
+    radial-gradient(1px 1px at 35% 52%,#F4F7FF 99%,transparent),
+    radial-gradient(1.3px 1.3px at 74% 58%,#F4F7FF 99%,transparent);
   opacity:.75;animation:twinkle 5.5s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.45}to{opacity:.9}}
-.hero-sky::after{content:"";position:absolute;inset:0;background-image:var(--chalkdust);opacity:.6}
-/* the harvest moon — up and to the right, clear of every line of copy */
-.moon{position:absolute;right:8vw;top:17vh;width:clamp(64px,8.5vw,136px);aspect-ratio:1;border-radius:50%;
+.hero-sky::after{content:"";position:absolute;inset:0;background-image:var(--dust);opacity:.5}
+/* a pale winter moon */
+.moon{position:absolute;width:clamp(64px,8.5vw,136px);aspect-ratio:1;border-radius:50%;
   background:
-    radial-gradient(18% 18% at 62% 58%,rgba(214,150,86,.35),transparent 70%),
-    radial-gradient(12% 12% at 34% 64%,rgba(214,150,86,.3),transparent 70%),
-    radial-gradient(9% 9% at 48% 30%,rgba(214,150,86,.28),transparent 70%),
-    radial-gradient(circle at 38% 34%,#FFF3DA,#F8CE92 58%,#EBA663 100%);
-  box-shadow:0 0 50px 14px rgba(248,196,128,.25),0 0 180px 70px rgba(236,120,40,.14)}
-.hero-copy .eyebrow{color:rgba(251,235,211,.74)}
+    radial-gradient(18% 18% at 62% 58%,rgba(150,165,185,.32),transparent 70%),
+    radial-gradient(12% 12% at 34% 64%,rgba(150,165,185,.28),transparent 70%),
+    radial-gradient(9% 9% at 48% 30%,rgba(150,165,185,.26),transparent 70%),
+    radial-gradient(circle at 38% 34%,#FFFFFA,#ECEEEA 58%,#C9D0D8 100%);
+  box-shadow:0 0 50px 14px rgba(220,232,255,.18),0 0 180px 70px rgba(160,190,240,.1)}
+.hero-copy .eyebrow{color:rgba(246,241,230,.74)}
 .hero-copy .eyebrow::before{background:var(--glow)}
 .hero h1{color:var(--cream);position:relative}
 .hero h1 em{color:var(--glow)}
 .hero .stroke path{stroke:var(--glow)}
-.hero .lede{color:rgba(251,235,211,.84)}
-.hero-scroll{color:rgba(251,235,211,.66)}
-.hero-scroll .ln{background:linear-gradient(180deg,rgba(251,235,211,.3),transparent)}
+.hero .lede{color:rgba(246,241,230,.86)}
+.hero-scroll{color:rgba(246,241,230,.66)}
+.hero-scroll .ln{background:linear-gradient(180deg,rgba(246,241,230,.3),transparent)}
 .hero-scroll .ln::after{background:var(--glow)}
-.hero .btn.gold{background:var(--glow);border-color:var(--glow);color:#2A1A12}
+.hero .btn.gold{background:var(--glow);border-color:var(--glow);color:#16231D}
 .hero .btn.gold::before{background:var(--cream)}
-.hero .btn.gold:hover{color:#2A1A12;border-color:var(--cream);box-shadow:0 0 34px -6px rgba(242,154,74,.6)}
-.hero .btn.ghostbone{color:var(--cream);border-color:rgba(251,235,211,.55)}
+.hero .btn.gold:hover{color:#16231D;border-color:var(--cream);box-shadow:0 0 34px -6px rgba(242,198,109,.6)}
+.hero .btn.ghostbone{color:var(--cream);border-color:rgba(246,241,230,.55)}
 .hero .btn.ghostbone::before{background:var(--cream)}
-.hero .btn.ghostbone:hover{color:#2A1A12;border-color:var(--cream)}
-.hero .botanical{--bot:#A7714C}
-/* the handwritten note — chalk-orange, pinned to the headline's shoulder */
+.hero .btn.ghostbone:hover{color:#16231D;border-color:var(--cream)}
+/* the handwritten note, pinned to the headline's shoulder */
 .hand-note{position:absolute;right:-.2em;top:-1.35em;display:inline-flex;align-items:flex-end;gap:.2em;
   font-family:var(--hand);font-style:normal;font-weight:400;letter-spacing:0;
-  font-size:clamp(.82rem,1.35vw,1.2rem);line-height:1;color:var(--chalk-orange);
+  font-size:clamp(.82rem,1.35vw,1.2rem);line-height:1;color:var(--rosy);
   rotate:-5deg;white-space:nowrap;pointer-events:none;font-variation-settings:normal}
 .hand-note svg{width:2.2em;height:auto;overflow:visible;translate:0 .7em}
 .hand-note path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:640px){.hand-note{top:-1.7em;right:0;font-size:.78rem}}
-/* hero-only falling leaves: brighter, lit by the ember glow */
-.hero-leaves{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.hero-leaves .leaf{animation-name:leaf-fall-hero}
-@keyframes leaf-fall-hero{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(var(--dx),108svh,0)}}
-.hero-leaves .leaf svg{filter:drop-shadow(0 0 6px rgba(242,154,74,.35))}
-@media (prefers-reduced-motion: reduce){.hero-leaves{display:none}.hero-sky::before{animation:none}}
+/* hero-only snowfall: white, denser, softly lit */
+.hero-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-snow .flake{--flake:#FFFFFF;animation-name:snow-fall-hero}
+.hero-snow .flake i{box-shadow:0 0 6px rgba(255,255,255,.55)}
+@keyframes snow-fall-hero{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(var(--dx),108svh,0)}}
+@media (prefers-reduced-motion: reduce){.hero-snow{display:none}.hero-sky::before{animation:none}}
 
-/* the pumpkin patch at the foot of the hero */
-.patch{position:relative;z-index:2;height:clamp(118px,14vw,200px);margin-top:-1.5rem;pointer-events:none}
-.patch .hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
-.patch .pk-cluster{position:absolute;left:5vw;bottom:24%;width:clamp(190px,25vw,380px);
-  filter:drop-shadow(0 8px 26px rgba(240,120,40,.35))}
-.patch .books{position:absolute;right:6vw;bottom:26%;width:clamp(104px,11.5vw,176px);
-  filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}
-.patch .pk-solo{position:absolute;left:44%;bottom:10%;width:clamp(48px,5vw,80px);opacity:.9}
+/* ---------- the lights: strings that trim the page ----------
+   Built by JS to the container's real width: a wire that swags between hang
+   points, with a bulb every third of a swag. Each bulb glows its own colour
+   and twinkles on its own clock. Static (still lit) with reduced motion. */
+.lights{position:absolute;left:0;right:0;height:46px;pointer-events:none;z-index:4}
+.lights svg{display:block;overflow:visible}
+.lights .wire{fill:none;stroke:rgba(205,220,232,.38);stroke-width:1.6}
+.lights .g{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 9px currentColor)}
+.lights .bulb{animation:bulb var(--tw,3s) ease-in-out var(--td,0s) infinite alternate}
+@keyframes bulb{from{opacity:1}to{opacity:.42}}
+.hero .lights{top:clamp(60px,7.5vh,76px)}
+@media (prefers-reduced-motion: reduce){.lights .bulb,.tree .tl{animation:none}}
+
+/* the snowbank at the foot of the hero: a lit tree with gifts, and a snowman family */
+.snowbank{position:relative;z-index:2;height:clamp(140px,16vw,230px);margin-top:-1.5rem;pointer-events:none}
+.snowbank .hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:50%}
+.snowbank .tree{position:absolute;left:5vw;bottom:20%;width:clamp(118px,12.5vw,196px);
+  filter:drop-shadow(0 0 34px rgba(242,198,109,.25))}
+.snowbank .gifts{position:absolute;left:calc(5vw + clamp(92px,10vw,156px));bottom:13%;width:clamp(86px,8.6vw,136px);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.snowbank .snowmen{position:absolute;right:5vw;bottom:14%;width:clamp(150px,16vw,250px);
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.tree .star{filter:drop-shadow(0 0 8px rgba(246,211,110,.9))}
+.tree .tl{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor);
+  animation:bulb 2.4s ease-in-out infinite alternate}
+.tree .tl:nth-child(3n){animation-duration:3.1s;animation-delay:-1.2s}
+.tree .tl:nth-child(3n+1){animation-duration:1.9s;animation-delay:-.6s}
 @media(max-width:640px){
-  .patch .pk-cluster{left:2vw;width:170px}
-  .patch .books{right:3vw;width:92px}
-  .patch .pk-solo{display:none}
+  .snowbank .tree{left:3vw;width:86px}
+  .snowbank .gifts{left:calc(3vw + 66px);width:64px}
+  .snowbank .snowmen{right:3vw;width:118px}
 }
 
-/* ---------- the ticker becomes a pumpkin band ---------- */
-.ticker{background:var(--ember);border-top:0;-webkit-mask-image:none;mask-image:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:inset 0 1px 0 rgba(255,220,170,.35),0 14px 30px -18px rgba(90,30,10,.55)}
-.ticker span{color:#2A1206;font-weight:400}
-.ticker b,.ticker b.c1,.ticker b.c2,.ticker b.c3{color:#5A1E08}
+/* ---------- the ticker becomes a holly-red band with a candy-cane edge ---------- */
+.ticker{background:var(--holly);border-top:0;-webkit-mask-image:none;mask-image:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;padding:1.35rem 0 1.1rem;
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 14px 30px -18px rgba(70,10,10,.55)}
+.ticker::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:repeating-linear-gradient(-45deg,#FFF8F2 0 7px,#C0322A 7px 14px)}
+.ticker span{color:#FFF6EE;font-weight:400}
+.ticker b,.ticker b.c1,.ticker b.c2,.ticker b.c3{color:var(--glow)}
 
-/* ---------- the Wednesday special: a chalkboard ---------- */
+/* ---------- the Wednesday special: a holiday card in a gold foil frame ---------- */
 .promo{border:0;overflow:visible}
-.promo-in{--bw:clamp(10px,1.3vw,16px);
-  width:min(1180px,calc(100% - 2rem));margin:clamp(4rem,8vw,6.5rem) auto clamp(5rem,9vw,7.5rem);
-  padding:clamp(2.8rem,6vw,5rem) clamp(1.6rem,5vw,4.5rem);
-  color:var(--chalk);
+.promo-in{--bw:clamp(8px,1vw,12px);
+  width:min(1180px,calc(100% - 2rem));margin:clamp(5rem,9vw,7.5rem) auto clamp(4.5rem,8vw,6.5rem);
+  padding:clamp(3rem,6vw,5rem) clamp(1.6rem,5vw,4.5rem);
+  color:var(--cream);
   background:
-    radial-gradient(55% 45% at 20% 26%,rgba(255,255,255,.075),transparent 70%),
-    radial-gradient(45% 40% at 80% 76%,rgba(255,255,255,.055),transparent 70%),
-    radial-gradient(30% 22% at 62% 18%,rgba(255,255,255,.04),transparent 70%),
-    var(--chalkdust),var(--board);
-  border:var(--bw) solid #7A4A2A;
-  border-image:linear-gradient(135deg,#A36A3E,#6E3F22 22%,#90593A 46%,#5E341C 70%,#96603A) 1;
-  box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.4),
-             0 44px 70px -40px rgba(40,20,10,.75)}
-.promo h2{color:var(--chalk);text-shadow:0 0 1.5px rgba(243,239,230,.45)}
-.promo h2 em{color:var(--chalk-orange)}
-.promo .sub{color:rgba(243,239,230,.82)}
-.promo .sub b{color:var(--chalk)}
-.promo-flag{background:transparent;color:var(--chalk-gold);border-radius:0;
+    radial-gradient(60% 50% at 18% 20%,rgba(255,255,255,.06),transparent 70%),
+    radial-gradient(50% 45% at 85% 80%,rgba(242,198,109,.08),transparent 70%),
+    var(--dust),var(--card);
+  border:var(--bw) solid #D9B45E;
+  border-image:linear-gradient(135deg,#F3DA92,#A87C24 22%,#F6E2A6 46%,#9C711E 70%,#E9C774) 1;
+  box-shadow:inset 0 0 0 10px var(--card),inset 0 0 0 11px rgba(242,198,109,.5),
+             inset 0 0 80px rgba(0,0,0,.35),0 44px 70px -40px rgba(10,30,20,.7)}
+.promo h2{color:var(--cream)}
+.promo h2 em{color:var(--glow)}
+.promo .sub{color:rgba(246,241,230,.84)}
+.promo .sub b{color:var(--cream)}
+.promo-flag{background:transparent;color:var(--glow);border-radius:0;
   font-family:var(--hand);font-size:clamp(.95rem,1.4vw,1.1rem);letter-spacing:0;text-transform:none;font-weight:400;
-  padding:.35em .1em .55em;border-bottom:2px solid rgba(245,199,126,.55)}
-.promo-flag i{background:var(--chalk-gold)}
-/* the chalk ledge, with two sticks of chalk and an eraser */
-.ledge{position:absolute;left:calc(var(--bw) * -1 - 10px);right:calc(var(--bw) * -1 - 10px);
-  bottom:calc(var(--bw) * -1 - 18px);height:18px;border-radius:2px;pointer-events:none;
-  background:linear-gradient(180deg,#A36A3E,#6E3F22);
-  box-shadow:0 12px 20px -10px rgba(40,20,10,.6)}
-.ledge i{position:absolute;bottom:100%;left:14%;width:46px;height:9px;border-radius:5px;background:#F3EFE6;
-  box-shadow:inset -3px -2px 0 rgba(0,0,0,.08)}
-.ledge i+i{left:20%;width:30px;background:var(--chalk-gold);rotate:-5deg}
-.ledge b{position:absolute;bottom:100%;right:14%;width:78px;height:20px;border-radius:3px;
-  background:linear-gradient(180deg,#C9A070 0 52%,#4A4440 52%)}
-/* chalk doodles: drawn with the same self-drawing stroke as the branches */
-.botanical.chalk{--bot:rgba(243,239,230,.72);--bot-o:1;--bot-sw:2.4}
-.c-star{top:1.3rem;right:1.5rem;--bot-w:clamp(32px,3.6vw,52px);rotate:12deg}
-.c-apple{bottom:1.1rem;left:1.3rem;--bot-w:clamp(38px,4.2vw,60px);rotate:-8deg}
-/* the offer, pinned to the board on an index card */
-.voucher{background:
-    linear-gradient(90deg,transparent 2.4rem,var(--margin) 2.4rem,var(--margin) calc(2.4rem + 1.5px),transparent calc(2.4rem + 1.5px)),
-    repeating-linear-gradient(180deg,transparent 0 29px,var(--rule) 29px 30px),
-    var(--paper);
-  border:0;border-radius:2px;-webkit-backdrop-filter:none;backdrop-filter:none;
-  padding-left:clamp(3.1rem,4.2vw,3.5rem);rotate:1.6deg;color:var(--ink);
-  box-shadow:0 26px 44px -22px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.2)}
+  padding:.35em .1em .55em;border-bottom:2px solid rgba(242,198,109,.5)}
+.promo-flag i{background:var(--glow)}
+/* the bow, tied on the card's top edge */
+.bow{position:absolute;top:calc(var(--bw) * -1 - 34px);left:50%;translate:-50% 0;
+  width:clamp(92px,9vw,124px);z-index:4;pointer-events:none;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+/* gold-foil doodles: drawn with the same self-drawing stroke as the botanicals */
+.botanical.foil{--bot:rgba(242,198,109,.8);--bot-o:1;--bot-sw:2.4}
+.c-star{top:1.6rem;right:1.8rem;--bot-w:clamp(32px,3.6vw,52px);rotate:12deg}
+.c-flake{bottom:1.5rem;left:1.6rem;--bot-w:clamp(34px,3.8vw,54px);rotate:-8deg}
+/* the offer, written on a gift tag */
+.voucher{background:var(--paper);border:0;border-radius:3px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;rotate:1.6deg;color:var(--ink);
+  box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8.5px rgba(192,50,42,.4),
+             0 26px 44px -22px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.2)}
 .voucher.glass::before{inset:auto;top:-13px;left:50%;width:118px;height:28px;translate:-50% 0;rotate:-4deg;
   border-radius:1px;opacity:1;
-  background:repeating-linear-gradient(45deg,rgba(224,112,42,.78) 0 8px,rgba(250,230,196,.8) 8px 16px);
+  background:repeating-linear-gradient(45deg,rgba(192,50,42,.88) 0 8px,rgba(255,248,240,.92) 8px 16px);
   box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.voucher-val{border-bottom-color:var(--rule)}
 @media(max-width:860px){.voucher{rotate:.8deg}}
 
-/* ---------- intro: the signature in the teacher's hand ---------- */
-.intro-side .sig{font-family:var(--hand);font-style:normal;font-size:1rem;line-height:2.1;color:var(--maple-ink)}
+/* ---------- intro: the signature, handwritten ---------- */
+.intro-side .sig{font-family:var(--hand);font-style:normal;font-size:1rem;line-height:2.1;color:var(--holly-ink)}
 
-/* ---------- services: a flannel shirt, laid flat ---------- */
+/* ---------- services: red and green holiday plaid ---------- */
 .services{position:relative;background:
-    repeating-linear-gradient(90deg,rgba(180,68,31,.06) 0 26px,transparent 26px 52px,rgba(110,63,36,.05) 52px 58px,transparent 58px 104px),
-    repeating-linear-gradient(0deg,rgba(180,68,31,.06) 0 26px,transparent 26px 52px,rgba(110,63,36,.05) 52px 58px,transparent 58px 104px),
-    rgba(255,247,234,.8)}
+    repeating-linear-gradient(90deg,rgba(192,50,42,.055) 0 26px,transparent 26px 52px,rgba(46,107,74,.07) 52px 60px,transparent 60px 104px),
+    repeating-linear-gradient(0deg,rgba(192,50,42,.055) 0 26px,transparent 26px 52px,rgba(46,107,74,.07) 52px 60px,transparent 60px 104px),
+    rgba(255,252,248,.8)}
 .services .wrap{position:relative}
-.svc-pk{position:absolute;right:clamp(1.5rem,6vw,4.5rem);top:-2.6rem;width:clamp(170px,24vw,300px);
-  pointer-events:none;filter:drop-shadow(0 16px 20px rgba(90,40,10,.22))}
-@media(max-width:700px){.svc-pk{width:104px;top:-1rem}}
-/* menu: index cards, taped up at slightly different angles */
+.svc-gifts{position:absolute;right:clamp(1.5rem,6vw,4.5rem);top:-2.8rem;width:clamp(150px,20vw,250px);
+  pointer-events:none;filter:drop-shadow(0 16px 20px rgba(16,34,28,.22))}
+@media(max-width:700px){.svc-gifts{width:104px;top:-1rem}}
+/* menu: cards taped up with candy-stripe ribbon at slightly different angles */
 .mcard{background:var(--paper);border:0;overflow:visible;position:relative;rotate:var(--rot,0deg);
   box-shadow:var(--lift-2);transition:transform .5s var(--ease-lux),box-shadow .5s var(--ease-lux),rotate .6s var(--ease-lux)}
 .mcard:nth-child(1){--rot:-1.2deg}.mcard:nth-child(2){--rot:.9deg}
 .mcard:nth-child(3){--rot:-.6deg}.mcard:nth-child(4){--rot:1.3deg}
 .mcard:hover{rotate:0deg}
-.mcard::before{content:"";position:absolute;top:0;bottom:0;left:.8rem;width:1.5px;background:var(--margin);opacity:.6}
 .mcard .bar{position:absolute;top:-11px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-3deg;
-  background:color-mix(in srgb,var(--mc) 50%,rgba(250,230,196,.4));opacity:.85;
+  background:repeating-linear-gradient(45deg,var(--mc) 0 7px,rgba(255,250,242,.92) 7px 14px);opacity:.85;
   box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .mcard header{padding-top:1.9rem}
-.mcard li{border-top-color:var(--rule)}
 
-/* ---------- gallery: polaroids with plaid tape ---------- */
+/* ---------- gallery: photos taped up with tartan ---------- */
 .piece::before{content:"";position:absolute;top:-13px;left:50%;width:108px;height:28px;translate:-50% 0;
   rotate:var(--tape,-3deg);z-index:2;pointer-events:none;
   background:
-    repeating-linear-gradient(90deg,rgba(180,68,31,.5) 0 7px,rgba(250,230,196,.55) 7px 14px),
-    repeating-linear-gradient(0deg,rgba(110,63,36,.22) 0 7px,transparent 7px 14px);
+    repeating-linear-gradient(90deg,rgba(192,50,42,.55) 0 7px,rgba(255,248,240,.6) 7px 14px),
+    repeating-linear-gradient(0deg,rgba(46,107,74,.3) 0 7px,transparent 7px 14px);
   box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .piece.p2{--tape:4deg}.piece.p3{--tape:-1.5deg}
 .piece figcaption b{font-family:var(--hand);font-style:normal;font-weight:400;font-size:.98rem;line-height:1.9}
 
-/* ---------- studio: a pumpkin spice latte on the counter ---------- */
+/* ---------- studio: a mug of cocoa on the counter ---------- */
 .studio-copy{position:relative}
-.psl{position:absolute;right:0;bottom:-.4rem;width:clamp(58px,6vw,86px);pointer-events:none;rotate:4deg}
-.psl .steam path{fill:none;stroke:rgba(110,63,36,.42);stroke-width:2.4;stroke-linecap:round;
+.cocoa{position:absolute;right:0;bottom:-.4rem;width:clamp(62px,6.4vw,92px);pointer-events:none;rotate:-3deg}
+.cocoa .steam path{fill:none;stroke:rgba(16,34,28,.32);stroke-width:2.4;stroke-linecap:round;
   animation:steam 3.4s ease-in-out infinite}
-.psl .steam path:nth-child(2){animation-delay:1.1s}.psl .steam path:nth-child(3){animation-delay:2.2s}
+.cocoa .steam path:nth-child(2){animation-delay:1.1s}.cocoa .steam path:nth-child(3){animation-delay:2.2s}
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
-@media (prefers-reduced-motion: reduce){.psl .steam path{animation:none;opacity:.7}}
+@media (prefers-reduced-motion: reduce){.cocoa .steam path{animation:none;opacity:.7}}
 
-/* ---------- visit: hours on a notebook page ---------- */
+/* ---------- visit: hours on a holiday card ---------- */
 .visit-grid>div{position:relative}
-.hours{--hole:#EBC39A;
-  background:
-    linear-gradient(90deg,transparent 3.3rem,var(--margin) 3.3rem,var(--margin) calc(3.3rem + 1.5px),transparent calc(3.3rem + 1.5px)),
-    radial-gradient(circle at 1.45rem 16%,var(--hole) 0 7px,rgba(58,32,18,.18) 7.5px,transparent 8.5px),
-    radial-gradient(circle at 1.45rem 50%,var(--hole) 0 7px,rgba(58,32,18,.18) 7.5px,transparent 8.5px),
-    radial-gradient(circle at 1.45rem 84%,var(--hole) 0 7px,rgba(58,32,18,.18) 7.5px,transparent 8.5px),
-    var(--paper);
-  border:0;border-radius:3px;-webkit-backdrop-filter:none;backdrop-filter:none;
-  padding:.4rem clamp(1.15rem,2.2vw,1.6rem) .4rem 4.3rem;
-  box-shadow:var(--lift-2);rotate:-.6deg}
+.hours{background:var(--paper);border:0;border-radius:3px;-webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:1rem clamp(1.5rem,2.6vw,2.1rem);
+  box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8.5px rgba(46,107,74,.42),
+             inset 0 0 0 11px var(--paper),inset 0 0 0 12px rgba(192,50,42,.38),var(--lift-2);
+  rotate:-.6deg}
 .hours.glass::before{display:none}
-.hours li{border-bottom-color:var(--rule);position:relative}
+.hours li{position:relative}
 .hours li.today::after{content:"";position:absolute;inset:.3rem -.7rem .3rem -.9rem;
-  border:2px solid rgba(186,44,34,.62);border-radius:50%;rotate:-1.4deg;pointer-events:none}
-.hours li.today b::after{font-family:var(--hand);font-style:normal;font-size:.78rem;color:var(--maple-ink)}
-.nb-apple{position:absolute;right:-18px;top:.7rem;width:clamp(48px,5vw,64px);rotate:14deg;z-index:2;pointer-events:none;
-  filter:drop-shadow(0 8px 10px rgba(58,32,18,.3))}
+  border:2px solid rgba(192,50,42,.62);border-radius:50%;rotate:-1.4deg;pointer-events:none}
+.hours li.today b::after{font-family:var(--hand);font-style:normal;font-size:.78rem;color:var(--holly-ink)}
+.nb-holly{position:absolute;right:-22px;top:.6rem;width:clamp(62px,6vw,82px);rotate:14deg;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 8px 10px rgba(16,34,28,.28))}
 
-/* ---------- footer: pumpkins on the step ---------- */
-.foot-pk{position:absolute;right:7vw;top:0;translate:0 -84%;width:clamp(128px,15vw,210px);pointer-events:none;
-  filter:drop-shadow(0 10px 14px rgba(40,20,10,.35))}
-@media(max-width:640px){.foot-pk{width:112px;right:4vw}}
-/* branches grow from behind the hill, not buried under the pumpkins */
-.hero .b-hero-l,.hero .b-hero-r{bottom:calc(3.3rem + clamp(118px,14vw,200px) * .42);--bot-o:.95}
-.hero .b-hero-l{left:1vw}.hero .b-hero-r{right:1vw}
-@media(max-width:860px){.hero .b-hero-l,.hero .b-hero-r{--bot-w:84px;--bot-o:.85}}
-/* the moon moves to the upper left, away from the handwritten note */
-.moon{right:auto;left:7vw;top:13vh}
-@media(max-width:640px){.moon{width:42px;top:70%;left:auto;right:8vw}}
-/* the band sits directly on the hill at every width */
+/* ---------- footer: a snowy night, a snowman on the step ---------- */
+footer{padding-top:5.2rem}
+/* snow heaped along the footer's top edge */
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:18px;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 0,var(--snowlit) 0 12px,transparent 12.5px) 0 0/34px 17px repeat-x,
+    radial-gradient(circle at 50% 0,var(--snowlit) 0 8px,transparent 8.5px) 17px 0/34px 14px repeat-x,
+    linear-gradient(var(--snowlit),var(--snowlit)) 0 0/100% 5px no-repeat}
+footer .lights{top:12px}
+.foot-sm{position:absolute;right:7vw;top:0;translate:0 -82%;width:clamp(110px,12vw,170px);pointer-events:none;z-index:5;
+  filter:drop-shadow(0 10px 14px rgba(10,20,30,.3))}
+@media(max-width:640px){.foot-sm{width:96px;right:4vw}}
+/* the moon sits up and to the left, away from the handwritten note */
+.moon{left:7vw;top:15vh}
+@media(max-width:640px){.moon{width:42px;top:60%;left:auto;right:8vw}}
+/* the band sits directly on the snowbank at every width */
 .hero .ticker{margin-top:0}
 /* the polish wall: one wide photograph across the whole gallery row, cropped
    to the shelves (the counter below is clutter, the wall above is blank) */
@@ -857,53 +831,67 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
 
 <a class="skip" href="#services">Skip to content</a>
 
-<!-- leaf shapes, shared by the branches and the falling leaves. The outline path
-     has no fill of its own, so each leaf takes the colour its <use> inherits. -->
+<!-- holiday shapes, shared by every scene on the page. Shapes without a fill of
+     their own take the colour their <use> passes in. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="lf-maple" viewBox="0 0 100 100">
-      <path d="M50 4 L57 24 L67 18 L64 37 L82 29 L77 42 L94 45 L81 55 L86 64 L66 63 L68 76 L54 68 L52 84 L48 84 L46 68 L32 76 L34 63 L14 64 L19 55 L6 45 L23 42 L18 29 L36 37 L33 18 L43 24 Z"/>
-      <path d="M50 84 L50 99 M50 82 L50 22 M50 60 L25 45 M50 60 L75 45 M50 72 L31 64 M50 72 L69 64" fill="none" stroke="rgba(50,24,10,.28)" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- a six-armed snowflake, drawn in currentColor -->
+    <symbol id="flake" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 50 V8 M39 17 L50 28 L61 17"/>
+        <path d="M50 50 V8 M39 17 L50 28 L61 17" transform="rotate(60 50 50)"/>
+        <path d="M50 50 V8 M39 17 L50 28 L61 17" transform="rotate(120 50 50)"/>
+        <path d="M50 50 V8 M39 17 L50 28 L61 17" transform="rotate(180 50 50)"/>
+        <path d="M50 50 V8 M39 17 L50 28 L61 17" transform="rotate(240 50 50)"/>
+        <path d="M50 50 V8 M39 17 L50 28 L61 17" transform="rotate(300 50 50)"/>
+      </g>
     </symbol>
-    <symbol id="lf-oak" viewBox="0 0 100 100">
-      <path d="M50 4 C58 8 60 16 56 21 C64 19 70 25 64 31 C72 31 76 39 68 43 C76 45 78 55 68 57 C74 61 72 71 62 69 C62 77 56 83 50 88 C44 83 38 77 38 69 C28 71 26 61 32 57 C22 55 24 45 32 43 C24 39 28 31 36 31 C30 25 36 19 44 21 C40 16 42 8 50 4 Z"/>
-      <path d="M50 88 L50 99 M50 86 L50 14 M50 40 L62 32 M50 40 L38 32 M50 58 L64 50 M50 58 L36 50" fill="none" stroke="rgba(50,24,10,.26)" stroke-width="2" stroke-linecap="round"/>
+    <!-- a holly leaf, tip up, stem at the bottom centre -->
+    <symbol id="holly" viewBox="0 0 100 100">
+      <path d="M50 6 Q58 12 66 14 Q62 22 66 30 Q72 30 78 34 Q72 42 72 50 Q78 52 82 58 Q74 62 72 70 Q74 76 74 82 Q64 80 58 84 L50 96 L42 84 Q36 80 26 82 Q26 76 28 70 Q26 62 18 58 Q22 52 28 50 Q28 42 22 34 Q28 30 34 30 Q38 22 34 14 Q42 12 50 6 Z"/>
+      <path d="M50 96 L50 14" fill="none" stroke="rgba(0,30,15,.3)" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
-    <symbol id="lf-elm" viewBox="0 0 100 100">
-      <path d="M50 4 C72 22 76 54 50 88 C24 54 28 22 50 4 Z"/>
-      <path d="M50 88 L50 99 M50 86 L50 12 M50 36 L62 28 M50 36 L38 28 M50 54 L64 44 M50 54 L36 44 M50 70 L60 62 M50 70 L40 62" fill="none" stroke="rgba(50,24,10,.26)" stroke-width="2" stroke-linecap="round"/>
+    <radialGradient id="snowG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E9F0F5"/><stop offset="1" stop-color="#AFC3D3"/></radialGradient>
+    <linearGradient id="pineG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A8A5C"/><stop offset=".55" stop-color="#22593C"/><stop offset="1" stop-color="#143A27"/></linearGradient>
+    <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F9FB"/><stop offset="1" stop-color="#D3DFE9"/></linearGradient>
+    <!-- a snowman. --scarf and --band recolour his scarf and hatband. -->
+    <symbol id="snowman" viewBox="0 -18 120 218">
+      <path d="M32 92 L8 70 M16 78 L5 80 M18 75 L14 63" fill="none" stroke="#5A3A24" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M88 92 L112 66 M104 74 L115 76 M102 75 L104 61" fill="none" stroke="#5A3A24" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="60" cy="152" r="44" fill="url(#snowG)"/>
+      <circle cx="60" cy="96" r="32" fill="url(#snowG)"/>
+      <circle cx="60" cy="46" r="24" fill="url(#snowG)"/>
+      <path d="M38 66 C50 74 70 74 82 66 L82 76 C70 84 50 84 38 76 Z" style="fill:var(--scarf,#C0322A)"/>
+      <path d="M72 74 L80 104 L90 101 L80 72 Z" style="fill:var(--scarf,#C0322A)"/>
+      <path d="M75 86 L84 84 M77 94 L87 92" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/>
+      <circle cx="60" cy="92" r="3.2" fill="#1A1F24"/><circle cx="60" cy="106" r="3.2" fill="#1A1F24"/><circle cx="60" cy="120" r="3.2" fill="#1A1F24"/>
+      <circle cx="52" cy="42" r="3" fill="#1A1F24"/><circle cx="68" cy="42" r="3" fill="#1A1F24"/>
+      <path d="M60 47 L82 52 L60 53 Z" fill="#E8792B"/>
+      <circle cx="50" cy="56" r="1.7" fill="#1A1F24"/><circle cx="55" cy="59" r="1.7" fill="#1A1F24"/><circle cx="60" cy="60" r="1.7" fill="#1A1F24"/><circle cx="65" cy="59" r="1.7" fill="#1A1F24"/><circle cx="70" cy="56" r="1.7" fill="#1A1F24"/>
+      <rect x="34" y="20" width="52" height="6" rx="3" fill="#1A1F24"/>
+      <rect x="42" y="-14" width="36" height="36" rx="3" fill="#1A1F24"/>
+      <rect x="42" y="12" width="36" height="6" style="fill:var(--band,#2E6B4A)"/>
+      <circle cx="71" cy="15" r="3.2" fill="#C0322A"/><circle cx="66" cy="15.5" r="2.6" fill="#D63C33"/>
     </symbol>
-    <!-- pumpkins: five overlapping ribs share one radial gradient, so each rib
-         shades itself. --pkf swaps the gradient (orange / white / red / gourd). -->
-    <radialGradient id="pkO" cx="40%" cy="34%" r="78%"><stop offset="0" stop-color="#FFB864"/><stop offset=".48" stop-color="#EE7D24"/><stop offset="1" stop-color="#A9420E"/></radialGradient>
-    <radialGradient id="pkW" cx="40%" cy="34%" r="78%"><stop offset="0" stop-color="#FFF7E8"/><stop offset=".55" stop-color="#EDDDC2"/><stop offset="1" stop-color="#B9A585"/></radialGradient>
-    <radialGradient id="pkR" cx="40%" cy="34%" r="78%"><stop offset="0" stop-color="#F7925A"/><stop offset=".5" stop-color="#D2521F"/><stop offset="1" stop-color="#8A2C0E"/></radialGradient>
-    <radialGradient id="pkG" cx="40%" cy="34%" r="78%"><stop offset="0" stop-color="#C7C46A"/><stop offset=".5" stop-color="#848A36"/><stop offset="1" stop-color="#4A4F1C"/></radialGradient>
-    <radialGradient id="apR" cx="36%" cy="32%" r="80%"><stop offset="0" stop-color="#F0584A"/><stop offset=".55" stop-color="#C12A26"/><stop offset="1" stop-color="#7E1518"/></radialGradient>
-    <symbol id="pk" viewBox="0 0 120 100">
-      <ellipse cx="30" cy="62" rx="24" ry="30" style="fill:var(--pkf,url(#pkO))"/>
-      <ellipse cx="90" cy="62" rx="24" ry="30" style="fill:var(--pkf,url(#pkO))"/>
-      <ellipse cx="44" cy="62" rx="24" ry="34" style="fill:var(--pkf,url(#pkO))"/>
-      <ellipse cx="76" cy="62" rx="24" ry="34" style="fill:var(--pkf,url(#pkO))"/>
-      <ellipse cx="60" cy="62" rx="21" ry="36" style="fill:var(--pkf,url(#pkO))"/>
-      <path d="M40 34 C34 50 34 76 40 92 M80 34 C86 50 86 76 80 92 M60 27 L60 97" fill="none" stroke="rgba(90,30,5,.22)" stroke-width="1.6"/>
-      <path d="M56 30 C55 21 54 14 57 7 C59 4 64 5 65 7 C63 13 63 21 64 30 Z" fill="#5E5A27"/>
-      <path d="M64 13 C74 6 85 10 81 19 C78 24 71 20 75 15" fill="none" stroke="#6F7A3A" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="apple" viewBox="0 0 100 100">
-      <path d="M50 30 C30 20 10 36 16 62 C22 86 40 96 50 88 C60 96 78 86 84 62 C90 36 70 20 50 30 Z" fill="url(#apR)"/>
-      <ellipse cx="34" cy="46" rx="7" ry="12" fill="rgba(255,255,255,.3)" transform="rotate(20 34 46)"/>
-      <path d="M50 31 C50 22 52 15 56 10" fill="none" stroke="#4A2E1A" stroke-width="4" stroke-linecap="round"/>
-      <path d="M54 19 C62 9 74 10 78 13 C71 21 62 24 54 19 Z" fill="#6F7A3A"/>
+    <!-- a wrapped present. --gb is the paper, --gr the ribbon. -->
+    <symbol id="gift" viewBox="0 0 100 100">
+      <rect x="12" y="40" width="76" height="56" rx="2" style="fill:var(--gb,#C0322A)"/>
+      <rect x="50" y="40" width="38" height="56" fill="rgba(0,0,0,.14)"/>
+      <rect x="7" y="30" width="86" height="14" rx="2" style="fill:var(--gb,#C0322A)"/>
+      <rect x="50" y="30" width="43" height="14" fill="rgba(0,0,0,.1)"/>
+      <rect x="44" y="30" width="12" height="66" style="fill:var(--gr,#F2C66D)"/>
+      <path d="M50 30 C36 12 22 18 28 26 C32 32 44 31 50 30 Z" style="fill:var(--gr,#F2C66D)"/>
+      <path d="M50 30 C64 12 78 18 72 26 C68 32 56 31 50 30 Z" style="fill:var(--gr,#F2C66D)"/>
+      <circle cx="50" cy="30" r="5" style="fill:var(--gr,#F2C66D)"/>
     </symbol>
   </defs>
 </svg>
 
-<!-- the whole page's canvas: one sky, one low autumn sun, advanced by scroll -->
+<!-- the whole page's canvas: one winter sky, one low sun, advanced by scroll -->
 <div class="sky" id="sky" aria-hidden="true"></div>
 <div class="sun" id="sun" aria-hidden="true"></div>
-<!-- a few leaves drifting down behind everything; filled in by script -->
-<div class="leaves" id="leaves" aria-hidden="true"></div>
+<!-- snow drifting down behind everything; filled in by script -->
+<div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="progress" id="progress"></div>
 
@@ -919,10 +907,11 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
 </nav>
 
 <header class="hero" id="top">
-  <!-- harvest dusk: the hero's own sky, stars and moon -->
+  <!-- a snowy Christmas night: the hero's own sky, stars and moon -->
   <div class="hero-sky" aria-hidden="true"><div class="moon"></div></div>
-  <div class="hero-leaves" id="heroLeaves" aria-hidden="true"></div>
-
+  <div class="hero-snow" id="heroSnow" aria-hidden="true"></div>
+  <!-- a string of lights swagged across the top; built by script -->
+  <div class="lights" data-lights aria-hidden="true"></div>
 
   <div class="hero-copy">
     <p class="eyebrow fade-up">Full Service · Lodi, New Jersey</p>
@@ -930,9 +919,9 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
       <span class="w">A full-service</span>
       <span class="w"><em><span class="stroke" id="heroStroke">nail salon<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 40 6, 90 20, 130 12 S 190 8, 196 12" pathLength="230"/></svg></span></em></span>
       <span class="w">in Lodi.</span>
-      <span class="hand-note" aria-hidden="true"><svg viewBox="0 0 44 30"><path d="M40 4 C30 4 16 8 10 22"/><path d="M5 14 L10 23 L18 18"/></svg>hello, sweater weather</span>
+      <span class="hand-note" aria-hidden="true"><svg viewBox="0 0 44 30"><path d="M40 4 C30 4 16 8 10 22"/><path d="M5 14 L10 23 L18 18"/></svg>&rsquo;tis the season</span>
     </h1>
-    <p class="lede fade-up">Manicures, pedicures, and waxing.
+    <p class="lede fade-up">Manicures, pedicures, and waxing to get you ready for the holidays.
       Walk in or call ahead — we're open six days a week.</p>
     <div class="hero-cta fade-up">
       <a class="btn gold" href="tel:+19737784494"><span>Call (973) 778-4494</span></a>
@@ -941,78 +930,70 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
     <span class="hero-scroll fade-up">Scroll<span class="ln"></span></span>
   </div>
 
-  <!-- two autumn branches framing the fold, kept in the gutters clear of the copy -->
-  <div class="botanical b-hero-l" aria-hidden="true">
-    <svg viewBox="0 0 120 220">
-      <path pathLength="100" d="M38 218 C40 180 34 150 46 118 C56 92 52 60 68 12"/>
-      <path class="d2" pathLength="100" d="M43 152 C30 144 22 132 16 118"/>
-      <path class="d2" pathLength="100" d="M49 108 C62 102 74 92 82 80"/>
-      <path class="d2" pathLength="100" d="M55 70 C45 62 39 52 36 40"/>
-      <g transform="translate(42 166) rotate(62)"><use class="lf d2" data-o="0.1" href="#lf-elm" x="-14.5" y="-29" width="29" height="29"/></g>
-      <g transform="translate(46 128) rotate(-64)"><use class="lf d3" data-o="0.04" href="#lf-oak" x="-16" y="-32" width="32" height="32"/></g>
-      <g transform="translate(16 118) rotate(-38)"><use class="lf d3" data-o="0.16" href="#lf-maple" x="-23" y="-46" width="46" height="46"/></g>
-      <g transform="translate(57 92) rotate(56)"><use class="lf d3" data-o="0.02" href="#lf-elm" x="-14.5" y="-29" width="29" height="29"/></g>
-      <g transform="translate(82 80) rotate(38)"><use class="lf d4" data-o="0.12" href="#lf-maple" x="-22" y="-44" width="44" height="44"/></g>
-      <g transform="translate(36 40) rotate(-28)"><use class="lf d4" data-o="0.07" href="#lf-elm" x="-17.5" y="-35" width="35" height="35"/></g>
-      <g transform="translate(68 14) rotate(8)"><use class="lf d5" data-o="0.14" href="#lf-maple" x="-20.5" y="-41" width="41" height="41"/></g>
+  <!-- the snowbank: a lit tree with presents underneath, and a snowman family -->
+  <div class="snowbank" aria-hidden="true">
+    <svg class="hill" viewBox="0 0 1440 140" preserveAspectRatio="none">
+      <path d="M0 58 C260 18 520 50 780 36 C1060 22 1250 60 1440 30 L1440 140 L0 140 Z" fill="#B9CAD8" opacity=".5"/>
+      <path d="M0 84 C220 48 460 76 720 64 C1000 50 1220 88 1440 60 L1440 140 L0 140 Z" fill="url(#hillG)"/>
     </svg>
-  </div>
-  <div class="botanical b-hero-r" aria-hidden="true">
-    <svg viewBox="0 0 120 220">
-      <path pathLength="100" d="M40 218 C44 184 38 152 48 124 C58 96 50 66 60 20"/>
-      <path class="d2" pathLength="100" d="M46 142 C60 134 70 122 76 108"/>
-      <path class="d2" pathLength="100" d="M50 100 C38 92 30 80 28 66"/>
-      <path class="d2" pathLength="100" d="M56 62 C66 54 72 44 74 32"/>
-      <g transform="translate(43 172) rotate(-60)"><use class="lf d2" data-o="0.03" href="#lf-elm" x="-14.5" y="-29" width="29" height="29"/></g>
-      <g transform="translate(48 122) rotate(-72)"><use class="lf d3" data-o="0.11" href="#lf-maple" x="-16" y="-32" width="32" height="32"/></g>
-      <g transform="translate(76 108) rotate(48)"><use class="lf d3" data-o="0.06" href="#lf-oak" x="-22" y="-44" width="44" height="44"/></g>
-      <g transform="translate(28 66) rotate(-44)"><use class="lf d4" data-o="0.15" href="#lf-maple" x="-20.5" y="-41" width="41" height="41"/></g>
-      <g transform="translate(74 32) rotate(34)"><use class="lf d4" data-o="0.09" href="#lf-elm" x="-17.5" y="-35" width="35" height="35"/></g>
-      <g transform="translate(60 22) rotate(-4)"><use class="lf d5" data-o="0.01" href="#lf-oak" x="-20.5" y="-41" width="41" height="41"/></g>
-    </svg>
-  </div>
-
-  <!-- the pumpkin patch, and a stack of new schoolbooks with an apple on top -->
-  <div class="patch" aria-hidden="true">
-    <svg class="hill" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C200 30 420 58 720 44 C1010 30 1220 66 1440 40 L1440 120 L0 120 Z" fill="#120706"/></svg>
-    <svg class="pk-cluster" viewBox="0 0 380 160">
-      <use href="#lf-maple" x="-6" y="128" width="30" height="30" fill="#C04A26" transform="rotate(-20 9 143)"/>
-      <use href="#pk" x="4" y="60" width="130" height="108" style="--pkf:url(#pkR)"/>
-      <use href="#pk" x="222" y="74" width="112" height="93" style="--pkf:url(#pkW)"/>
-      <use href="#pk" x="318" y="116" width="58" height="48" style="--pkf:url(#pkG)"/>
-      <use href="#pk" x="84" y="8" width="178" height="148"/>
-      <use href="#lf-oak" x="250" y="138" width="26" height="26" fill="#D9A534" transform="rotate(70 263 151)"/>
-    </svg>
-    <svg class="pk-solo" viewBox="0 0 120 100"><use href="#pk" width="120" height="100" style="--pkf:url(#pkR)"/></svg>
-    <svg class="books" viewBox="0 0 180 170">
-      <g transform="translate(150 22) rotate(18)">
-        <rect x="0" y="0" width="10" height="112" fill="#F2B632"/><rect x="3.3" y="0" width="3.4" height="112" fill="#E3A024"/>
-        <rect x="0" y="-9" width="10" height="9" fill="#C9C2B4"/><rect x="0" y="-19" width="10" height="10" rx="3" fill="#E98A8A"/>
-        <polygon points="0,112 10,112 5,128" fill="#F0D3A8"/><polygon points="3.3,122 6.7,122 5,128" fill="#2A2320"/>
+    <svg class="tree" viewBox="0 0 200 270">
+      <rect x="88" y="230" width="24" height="32" fill="#4A2E1C"/>
+      <path d="M100 30 L150 100 L128 100 L172 162 L146 162 L192 236 L8 236 L54 162 L28 162 L72 100 L50 100 Z" fill="url(#pineG)"/>
+      <path d="M50 100 C70 106 128 106 150 100 M28 162 C60 170 140 170 172 162 M8 236 C60 246 140 246 192 236" fill="none" stroke="#EAF1F6" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <path d="M76 70 C92 84 118 80 128 72 M58 128 C90 146 130 140 154 124 M36 198 C80 218 140 214 176 190" fill="none" stroke="#E7C56E" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <g>
+        <circle class="tl" cx="92" cy="58" r="4.2" style="color:#FF5A4C" fill="currentColor"/>
+        <circle class="tl" cx="110" cy="74" r="4.2" style="color:#FFD25E" fill="currentColor"/>
+        <circle class="tl" cx="84" cy="88" r="4.2" style="color:#6CB8FF" fill="currentColor"/>
+        <circle class="tl" cx="120" cy="92" r="4.2" style="color:#5CD68A" fill="currentColor"/>
+        <circle class="tl" cx="70" cy="124" r="4.2" style="color:#FFD25E" fill="currentColor"/>
+        <circle class="tl" cx="100" cy="118" r="4.2" style="color:#FF5A4C" fill="currentColor"/>
+        <circle class="tl" cx="132" cy="130" r="4.2" style="color:#6CB8FF" fill="currentColor"/>
+        <circle class="tl" cx="86" cy="148" r="4.2" style="color:#5CD68A" fill="currentColor"/>
+        <circle class="tl" cx="118" cy="152" r="4.2" style="color:#FF5A4C" fill="currentColor"/>
+        <circle class="tl" cx="150" cy="150" r="4.2" style="color:#FFD25E" fill="currentColor"/>
+        <circle class="tl" cx="58" cy="186" r="4.2" style="color:#FF5A4C" fill="currentColor"/>
+        <circle class="tl" cx="96" cy="182" r="4.2" style="color:#6CB8FF" fill="currentColor"/>
+        <circle class="tl" cx="140" cy="190" r="4.2" style="color:#FFD25E" fill="currentColor"/>
+        <circle class="tl" cx="40" cy="222" r="4.2" style="color:#5CD68A" fill="currentColor"/>
+        <circle class="tl" cx="80" cy="214" r="4.2" style="color:#FFD25E" fill="currentColor"/>
+        <circle class="tl" cx="120" cy="222" r="4.2" style="color:#FF5A4C" fill="currentColor"/>
+        <circle class="tl" cx="162" cy="216" r="4.2" style="color:#6CB8FF" fill="currentColor"/>
       </g>
-      <rect x="6" y="132" width="150" height="32" rx="3" fill="#8E2C3A"/>
-      <rect x="6" y="139" width="150" height="3" fill="#D9A534"/><rect x="6" y="154" width="150" height="3" fill="#D9A534"/>
-      <rect x="148" y="135" width="6" height="26" fill="#F3E6CC"/>
-      <rect x="18" y="102" width="128" height="30" rx="3" fill="#4B5522"/>
-      <rect x="138" y="105" width="6" height="24" fill="#F3E6CC"/><rect x="30" y="114" width="60" height="5" rx="2" fill="rgba(243,230,204,.6)"/>
-      <g transform="rotate(-3 80 88)"><rect x="12" y="76" width="136" height="26" rx="3" fill="#C98A1E"/>
-      <rect x="140" y="79" width="6" height="20" fill="#F3E6CC"/><rect x="12" y="81" width="136" height="2.5" fill="#6E3F24"/><rect x="12" y="95" width="136" height="2.5" fill="#6E3F24"/></g>
-      <use href="#apple" x="42" y="12" width="68" height="68"/>
+      <path class="star" d="M100 4 L106 20 L123 20 L109 30 L114 46 L100 36 L86 46 L91 30 L77 20 L94 20 Z" fill="#F6D36E"/>
+    </svg>
+    <svg class="gifts" viewBox="0 0 140 84">
+      <use href="#gift" x="0" y="18" width="66" height="66"/>
+      <use href="#gift" x="52" y="30" width="54" height="54" style="--gb:#2E6B4A;--gr:#F6F1E6"/>
+      <use href="#gift" x="98" y="46" width="38" height="38" style="--gb:#E7C56E;--gr:#C0322A"/>
+    </svg>
+    <svg class="snowmen" viewBox="0 0 260 232">
+      <ellipse cx="128" cy="222" rx="128" ry="10" fill="#E6EDF3"/>
+      <use href="#snowman" x="0" y="0" width="120" height="218"/>
+      <use href="#snowman" x="150" y="96" width="68" height="124" style="--scarf:#2E6B4A;--band:#C0322A"/>
+      <use href="#gift" x="214" y="180" width="42" height="42" style="--gb:#3E6FA8;--gr:#F6F1E6"/>
     </svg>
   </div>
 
   <div class="ticker" aria-hidden="true">
     <div class="row" id="tickerRow">
-      <span>Manicures <b>·</b> Pedicures <b class="c1">·</b> Hand-painted art <b class="c2">·</b> Waxing <b class="c3">·</b> Free 10-min massage with Wednesday pedicures <b class="c2">·</b> Walk-ins welcome <b>·</b>&nbsp;</span>
+      <span>Manicures <b>·</b> Pedicures <b class="c1">·</b> Holiday nail art <b class="c2">·</b> Waxing <b class="c3">·</b> Free 10-min massage with Wednesday pedicures <b class="c2">·</b> Walk-ins welcome <b>·</b> Happy holidays <b class="c1">·</b>&nbsp;</span>
     </div>
   </div>
 </header>
 
 <section class="promo" id="promo">
   <div class="promo-in reveal" id="promoIn">
-    <div class="botanical chalk c-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path pathLength="100" d="M50 8 L61 38 L92 39 L67 58 L76 89 L50 71 L24 89 L33 58 L8 39 L39 38 Z"/></svg></div>
-    <div class="botanical chalk c-apple" aria-hidden="true"><svg viewBox="0 0 100 100"><path pathLength="100" d="M50 30 C30 20 10 36 16 62 C22 86 40 96 50 88 C60 96 78 86 84 62 C90 36 70 20 50 30"/><path class="d2" pathLength="100" d="M50 31 C50 22 52 15 56 10"/><path class="d3" pathLength="100" d="M54 19 C62 9 74 10 78 13 C71 21 62 24 54 19"/></svg></div>
-    <div class="ledge" aria-hidden="true"><i></i><i></i><b></b></div>
+    <svg class="bow" viewBox="0 0 120 74" aria-hidden="true">
+      <path d="M56 36 L40 70 L50 65 L55 72 L60 38 Z" fill="#A12720"/>
+      <path d="M64 36 L80 70 L70 65 L65 72 L60 38 Z" fill="#A12720"/>
+      <path d="M60 34 C40 6 10 4 12 22 C14 38 40 40 60 34 Z" fill="#C0322A"/>
+      <path d="M60 34 C80 6 110 4 108 22 C106 38 80 40 60 34 Z" fill="#C0322A"/>
+      <path d="M58 33 C44 22 26 17 20 21 M62 33 C76 22 94 17 100 21" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="60" cy="34" rx="9" ry="8" fill="#D63C33"/>
+    </svg>
+    <div class="botanical foil c-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path pathLength="100" d="M50 8 L61 38 L92 39 L67 58 L76 89 L50 71 L24 89 L33 58 L8 39 L39 38 Z"/></svg></div>
+    <div class="botanical foil c-flake" aria-hidden="true"><svg viewBox="0 0 100 100"><path pathLength="100" d="M50 8 L50 92"/><path class="d2" pathLength="100" d="M14 29 L86 71"/><path class="d2" pathLength="100" d="M14 71 L86 29"/><path class="d3" pathLength="100" d="M40 16 L50 26 L60 16 M40 84 L50 74 L60 84"/></svg></div>
     <div class="promo-copy">
       <p class="promo-flag"><i></i>Wednesdays only</p>
       <h2 aria-label="Your pedicure comes with a free 10-minute massage.">
@@ -1039,13 +1020,25 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
 </section>
 
 <section class="intro">
+  <!-- a holly wreath in the gutter: the ring draws itself, then the leaves and berries -->
   <div class="botanical b-intro" aria-hidden="true">
-    <svg viewBox="0 0 100 100">
-      <path class="lf-line" pathLength="100" d="M50 4 L57 24 L67 18 L64 37 L82 29 L77 42 L94 45 L81 55 L86 64 L66 63 L68 76 L54 68 L52 84 L48 84 L46 68 L32 76 L34 63 L14 64 L19 55 L6 45 L23 42 L18 29 L36 37 L33 18 L43 24 Z"/>
-      <path class="d3" pathLength="100" d="M50 84 L50 99"/>
-      <path class="d3" pathLength="100" d="M50 82 L50 22"/>
-      <path class="d4" pathLength="100" d="M50 60 L25 45"/>
-      <path class="d4" pathLength="100" d="M50 60 L75 45"/>
+    <svg viewBox="0 0 120 132">
+      <circle pathLength="100" cx="60" cy="62" r="40"/>
+      <circle class="d2" pathLength="100" cx="60" cy="62" r="31"/>
+      <g transform="rotate(0 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf d3" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(36 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf dark d3" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(72 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf d3" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(108 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf dark d4" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(144 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf d4" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(216 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf dark d4" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(252 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf d4" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(288 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf dark d5" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <g transform="rotate(324 60 62)"><g transform="translate(60 26) rotate(80)"><use class="lf d5" href="#holly" x="-9" y="-22" width="18" height="22"/></g></g>
+      <circle class="lf berry d5" cx="38" cy="34" r="3.6"/><circle class="lf berry d5" cx="44" cy="30" r="3.2"/>
+      <circle class="lf berry d5" cx="94" cy="52" r="3.6"/><circle class="lf berry d5" cx="96" cy="60" r="3.2"/>
+      <circle class="lf berry d5" cx="30" cy="80" r="3.4"/>
+      <path class="d4" pathLength="100" style="stroke:var(--holly);stroke-width:2.4" d="M60 102 C50 92 38 96 42 104 C46 111 55 108 60 102 C65 108 74 111 78 104 C82 96 70 92 60 102"/>
+      <path class="d5" pathLength="100" style="stroke:var(--holly);stroke-width:2.4" d="M58 104 L51 124 M62 104 L69 124"/>
     </svg>
   </div>
   <div class="wrap intro-grid">
@@ -1070,28 +1063,28 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
     <div class="reveal">
       <h2 class="title"><span class="titlemask"><span>What we <em>do.</em></span></span></h2>
     </div>
-    <svg class="svc-pk" viewBox="0 0 300 150" aria-hidden="true">
-      <use href="#pk" x="150" y="52" width="122" height="100" style="--pkf:url(#pkW)"/>
-      <use href="#pk" x="0" y="20" width="160" height="132"/>
-      <use href="#pk" x="236" y="104" width="58" height="46" style="--pkf:url(#pkG)"/>
-      <use href="#lf-maple" x="120" y="124" width="30" height="30" fill="#B4441F" transform="rotate(35 135 139)"/>
+    <svg class="svc-gifts" viewBox="0 0 300 150" aria-hidden="true">
+      <use href="#gift" x="0" y="10" width="140" height="140"/>
+      <use href="#gift" x="118" y="46" width="104" height="104" style="--gb:#2E6B4A;--gr:#F6F1E6"/>
+      <use href="#gift" x="208" y="86" width="64" height="64" style="--gb:#E7C56E;--gr:#C0322A"/>
+      <use href="#holly" x="262" y="110" width="30" height="36" fill="#2E6B4A" transform="rotate(40 277 146)"/>
     </svg>
     <div class="svc-list">
-      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--cranberry-ink)">
+      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--holly-ink)">
         <span class="no">MANI</span>
         <h3>Manicures</h3>
         <p>Classic, gel, and structured sets with hand-painted art on request — from
           a clean one-color to a full custom design.</p>
         <span class="go">Book by phone</span>
       </a>
-      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--pumpkin-ink)">
+      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--gold-ink)">
         <span class="no">PEDI</span>
         <h3>Pedicures</h3>
         <p>Unhurried spa and gel pedicures with proper callus care and a flawless
           finish — and on Wednesdays, a free 10-minute massage with every one.</p>
         <span class="go">Book by phone</span>
       </a>
-      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--moss-ink)">
+      <a class="svc reveal" href="tel:+19737784494" style="--a:var(--pine-ink)">
         <span class="no">WAX</span>
         <h3>Waxing</h3>
         <p>Brows, lip, face, and body — quick, precise, and as gentle as waxing
@@ -1106,7 +1099,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
         <span>Call for pricing</span>
       </div>
       <div class="menu-grid">
-        <div class="mcard" style="--mc:var(--cranberry-ink)">
+        <div class="mcard" style="--mc:var(--holly-ink)">
           <span class="bar"></span>
           <header><b>Manicures</b><i>Hands</i></header>
           <ul>
@@ -1116,7 +1109,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
             <li>Paraffin treatment</li>
           </ul>
         </div>
-        <div class="mcard" style="--mc:var(--pumpkin-ink)">
+        <div class="mcard" style="--mc:var(--gold-ink)">
           <span class="bar"></span>
           <header><b>Pedicures</b><i>Feet</i></header>
           <ul>
@@ -1126,7 +1119,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
             <li>Free massage <small>Wed</small></li>
           </ul>
         </div>
-        <div class="mcard" style="--mc:var(--maple-ink)">
+        <div class="mcard" style="--mc:var(--berry-ink)">
           <span class="bar"></span>
           <header><b>Gel &amp; sets</b><i>Lasting</i></header>
           <ul>
@@ -1138,7 +1131,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
             <li>Fill in</li>
           </ul>
         </div>
-        <div class="mcard" style="--mc:var(--moss-ink)">
+        <div class="mcard" style="--mc:var(--pine-ink)">
           <span class="bar"></span>
           <header><b>Waxing</b><i>Face &amp; body</i></header>
           <ul>
@@ -1183,7 +1176,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
     </div>
 
 
-    <p class="work-note reveal">Bring in a photo of what you want and we'll paint it.</p>
+    <p class="work-note reveal">Bring in a photo of what you want — snowflakes, candy canes, anything — and we'll paint it.</p>
   </div>
 </section>
 
@@ -1208,27 +1201,35 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
       <p>Bring a photo, a rough idea, or nothing at all. We'll help you figure out what
         works and get you out on time.</p>
       <a class="btn line" href="#visit" style="margin-top:.6rem"><span>Plan your visit</span></a>
-      <svg class="psl" viewBox="0 0 80 120" aria-hidden="true">
-        <g class="steam"><path d="M30 22 C24 14 36 10 30 2"/><path d="M42 22 C36 14 48 10 42 2"/><path d="M54 22 C48 14 60 10 54 2"/></g>
-        <path d="M16 36 L20 27 L60 27 L64 36 Z" fill="#E7D6B8"/>
-        <rect x="10" y="35" width="60" height="10" rx="4" fill="#F4E8D2"/>
-        <path d="M13 45 L67 45 L59 116 L21 116 Z" fill="#FFF8EC"/>
-        <path d="M16 64 L64 64 L61 92 L19 92 Z" fill="#B4441F"/>
-        <use href="#lf-maple" x="30" y="66" width="20" height="20" fill="#FBEBD3"/>
+      <!-- a mug of cocoa with marshmallows -->
+      <svg class="cocoa" viewBox="0 0 90 112" aria-hidden="true">
+        <g class="steam"><path d="M30 22 C24 14 36 10 30 2"/><path d="M44 22 C38 14 50 10 44 2"/><path d="M58 22 C52 14 64 10 58 2"/></g>
+        <path d="M66 50 C86 50 86 82 64 84" fill="none" stroke="#A12720" stroke-width="7" stroke-linecap="round"/>
+        <path d="M12 34 L72 34 L66 104 C66 107 64 108 61 108 L23 108 C20 108 18 107 18 104 Z" fill="#C0322A"/>
+        <path d="M42 34 L72 34 L66 104 C66 107 64 108 61 108 L42 108 Z" fill="rgba(0,0,0,.12)"/>
+        <path d="M15.3 62 L68.7 62 L67.8 72 L16.2 72 Z" fill="#FFF6EC" opacity=".92"/>
+        <use href="#flake" x="34" y="80" width="16" height="16" color="#FFF6EC"/>
+        <ellipse cx="42" cy="34" rx="30" ry="6" fill="#6B3E26"/>
+        <rect x="25" y="26" width="11" height="9" rx="2" fill="#FFF8EE" transform="rotate(-12 30 30)"/>
+        <rect x="39" y="25" width="11" height="9" rx="2" fill="#F6E9DD" transform="rotate(8 44 29)"/>
+        <rect x="52" y="28" width="10" height="8" rx="2" fill="#FFF8EE"/>
       </svg>
     </div>
   </div>
 </section>
 
 <section class="visit" id="visit">
+  <!-- a holly sprig in the gutter -->
   <div class="botanical b-visit" aria-hidden="true">
     <svg viewBox="0 0 90 200">
       <path pathLength="100" d="M44 198 C44 164 39 134 45 104 C51 76 43 44 46 14"/>
-      <g transform="translate(44 162) rotate(-56)"><use class="lf d2" data-o="0.08" href="#lf-oak" x="-19" y="-38" width="38" height="38"/></g>
-      <g transform="translate(42 132) rotate(58)"><use class="lf d3" data-o="0.02" href="#lf-oak" x="-17.5" y="-35" width="35" height="35"/></g>
-      <g transform="translate(46 98) rotate(-50)"><use class="lf d3" data-o="0.12" href="#lf-elm" x="-16" y="-32" width="32" height="32"/></g>
-      <g transform="translate(47 66) rotate(52)"><use class="lf d4" data-o="0.05" href="#lf-maple" x="-19" y="-38" width="38" height="38"/></g>
-      <g transform="translate(46 16) rotate(0)"><use class="lf d5" data-o="0.1" href="#lf-oak" x="-22" y="-44" width="44" height="44"/></g>
+      <g transform="translate(44 160) rotate(-58)"><use class="lf d2" href="#holly" x="-15" y="-36" width="30" height="36"/></g>
+      <g transform="translate(43 130) rotate(56)"><use class="lf dark d3" href="#holly" x="-14" y="-34" width="28" height="34"/></g>
+      <g transform="translate(46 96) rotate(-52)"><use class="lf d3" href="#holly" x="-13" y="-32" width="26" height="32"/></g>
+      <g transform="translate(47 64) rotate(50)"><use class="lf dark d4" href="#holly" x="-13" y="-32" width="26" height="32"/></g>
+      <g transform="translate(46 18) rotate(0)"><use class="lf d5" href="#holly" x="-14" y="-34" width="28" height="34"/></g>
+      <circle class="lf berry d4" cx="39" cy="112" r="4.6"/><circle class="lf berry d4" cx="49" cy="115" r="4.6"/><circle class="lf berry d4" cx="44" cy="104" r="4.2"/>
+      <circle class="lf berry d5" cx="52" cy="44" r="4"/><circle class="lf berry d5" cx="43" cy="47" r="4"/>
     </svg>
   </div>
   <div class="wrap">
@@ -1249,7 +1250,12 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
       </div>
       <div class="reveal s2">
         <h3>Hours</h3>
-        <svg class="nb-apple" viewBox="0 0 100 100" aria-hidden="true"><use href="#apple" width="100" height="100"/></svg>
+        <svg class="nb-holly" viewBox="0 0 100 84" aria-hidden="true">
+          <g transform="translate(50 56) rotate(-62)"><use href="#holly" x="-20" y="-50" width="40" height="50" fill="#2E6B4A"/></g>
+          <g transform="translate(50 56) rotate(58)"><use href="#holly" x="-20" y="-50" width="40" height="50" fill="#24583C"/></g>
+          <circle cx="44" cy="58" r="7" fill="#C0322A"/><circle cx="57" cy="60" r="7" fill="#D63C33"/><circle cx="50" cy="47" r="6.5" fill="#B02A22"/>
+          <circle cx="42" cy="56" r="2" fill="rgba(255,255,255,.55)"/><circle cx="55" cy="58" r="2" fill="rgba(255,255,255,.55)"/><circle cx="48" cy="45" r="1.8" fill="rgba(255,255,255,.55)"/>
+        </svg>
         <ul class="hours glass" id="hours">
           <li data-d="1"><b>Monday</b><span>9:30 AM – 7:00 PM</span></li>
           <li data-d="2"><b>Tuesday</b><span>9:30 AM – 7:00 PM</span></li>
@@ -1265,12 +1271,13 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
 </section>
 
 <footer>
-  <!-- pumpkins set out on the step, where the night begins -->
-  <svg class="foot-pk" viewBox="0 0 220 120" aria-hidden="true">
-    <use href="#pk" x="120" y="36" width="96" height="80" style="--pkf:url(#pkW)"/>
-    <use href="#pk" x="0" y="0" width="140" height="117"/>
-    <use href="#pk" x="96" y="80" width="46" height="38" style="--pkf:url(#pkR)"/>
+  <!-- a snowman out on the step, where the night begins, with a string of lights overhead -->
+  <svg class="foot-sm" viewBox="0 0 170 160" aria-hidden="true">
+    <use href="#snowman" x="10" y="8" width="82" height="149"/>
+    <use href="#gift" x="88" y="112" width="46" height="46"/>
+    <use href="#gift" x="128" y="126" width="32" height="32" style="--gb:#2E6B4A;--gr:#F6F1E6"/>
   </svg>
+  <div class="lights" data-lights aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot">
       <span class="word"><span class="word-lock"><em>June's</em><b>Art&nbsp;Nail</b></span><small>Full Service</small></span>
@@ -1283,7 +1290,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
     </div>
     <div class="legal">
       <span>© 2026 June's Art Nail · 441 Passaic Ave, Lodi, New Jersey</span>
-      <span>Manicures · Pedicures · Waxing</span>
+      <span>Happy holidays from all of us</span>
     </div>
   </div>
 </footer>
@@ -1296,50 +1303,24 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
   setTimeout(function(){ var h=document.getElementById("heroStroke"); if(h) h.classList.add("now"); }, 1300);
 
   /* ==========================================================
-     ONE SEASON, ONE SCROLL — the continuous story.
-     A single scroll-progress value (0 → 1) drives the sky's colour, the low
-     autumn sun's arc, and the colour of every leaf on the branches. The top of
-     the page is the last warm week of summer; by the bottom the leaves have gone
-     red and brown, and the footer is the first cold night. Every sky stop stays
-     high-luminance, so dark ink keeps its contrast the whole way down.
+     ONE WINTER DAY, ONE SCROLL — the continuous story.
+     A single scroll-progress value (0 → 1) drives the sky's colour and the low
+     winter sun's arc. The top of the page is a bright snowy morning; by the
+     bottom it is a soft lilac dusk, and the footer is the snowy night. Every
+     sky stop stays high-luminance, so dark ink keeps its contrast all the way.
      ========================================================== */
   var sky = document.getElementById("sky");
   var sun = document.getElementById("sun");
   if(sky && sun){
     /* keyframes of the day: [progress, skyTop, skyBottom, sunColour] */
-    /* Sky stops stay high-luminance and the sun stays PALE on purpose: a
-       saturated amber disc would drop muted body text over it below 4.5:1.
-       Measured worst case (deepest persimmon sky): --muted at 5.86:1. */
+    /* The sun stays PALE on purpose: a saturated disc would drop muted body
+       text over it below 4.5:1. */
     var DAY = [
-      [0.00, [252,232,198], [250,219,180], [255,226,176]],  /* late summer  */
-      [0.34, [251,226,188], [249,214,172], [255,220,165]],  /* early fall   */
-      [0.62, [249,218,178], [247,206,165], [255,210,150]],  /* peak colour  */
-      [1.00, [246,204,160], [242,190,146], [252,196,140]]   /* late autumn  */
+      [0.00, [244,246,247], [236,241,244], [255,250,236]],  /* snowy morning */
+      [0.40, [240,244,247], [230,237,243], [255,246,226]],  /* midday frost  */
+      [0.75, [238,238,244], [229,228,239], [255,238,220]],  /* afternoon     */
+      [1.00, [236,232,240], [226,220,234], [255,232,214]]   /* lilac dusk    */
     ];
-    /* the leaves' own ramp: green → gold → pumpkin → maple red → brown */
-    var SEASON = [
-      [0.00, [142,155,63]], [0.22, [196,163,58]], [0.42, [224,160,48]],
-      [0.60, [219,122,44]], [0.78, [192,74,38]],  [0.90, [154,51,40]],
-      [1.00, [122,66,40]]
-    ];
-    var leafAt = function(t){
-      t = Math.min(1, Math.max(0, t));
-      for(var i=0;i<SEASON.length-1;i++){
-        if(t<=SEASON[i+1][0]){
-          var k=(t-SEASON[i][0])/(SEASON[i+1][0]-SEASON[i][0]), a=SEASON[i][1], b=SEASON[i+1][1];
-          return "rgb("+Math.round(a[0]+(b[0]-a[0])*k)+","+Math.round(a[1]+(b[1]-a[1])*k)+","+Math.round(a[2]+(b[2]-a[2])*k)+")";
-        }
-      }
-      return "rgb(122,66,40)";
-    };
-    /* every branch leaf, with its own offset so a branch turns unevenly */
-    var branchLeaves = [].map.call(document.querySelectorAll(".botanical .lf"), function(el){
-      return {el:el, o:parseFloat(el.getAttribute("data-o"))||0};
-    });
-    /* On load the hero leaves visibly turn from summer green toward gold, so the
-       change of season happens in front of you before you even scroll. Reduced
-       motion skips straight to the settled colour. */
-    var RIPEN = 0.24, ripen = reduce ? RIPEN : 0, lastP = 0;
     var mix = function(a,b,t){
       return "rgb("+Math.round(a[0]+(b[0]-a[0])*t)+","
                    +Math.round(a[1]+(b[1]-a[1])*t)+","
@@ -1360,7 +1341,6 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
       ticking = false;
       var max = root.scrollHeight - window.innerHeight;
       var p = max>0 ? Math.min(1, Math.max(0, window.scrollY/max)) : 0;
-      lastP = p;
       var c = lerp(p);
       root.style.setProperty("--sky-a", c[0]);
       root.style.setProperty("--sky-b", c[1]);
@@ -1370,28 +1350,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
       var y = 82 - Math.sin(Math.PI*p)*66;
       sun.style.setProperty("--sun-x", x.toFixed(2)+"%");
       sun.style.setProperty("--sun-y", y.toFixed(2)+"vh");
-      paintLeaves();
     };
-    /* scroll carries the rest of the season: the whole ramp is covered by the
-       time the page reaches the footer */
-    var paintLeaves = function(){
-      var base = ripen + lastP*(1-RIPEN);
-      root.style.setProperty("--leaf-now", leafAt(base));
-      for(var i=0;i<branchLeaves.length;i++){
-        branchLeaves[i].el.style.fill = leafAt(base + branchLeaves[i].o);
-      }
-    };
-    if(!reduce){
-      var t0 = null;
-      var ripenStep = function(ts){
-        if(t0===null) t0 = ts;
-        var k = Math.min(1, (ts-t0)/6000);
-        ripen = RIPEN * (1 - Math.pow(1-k, 3));     /* ease-out: it settles, it doesn't stop dead */
-        paintLeaves();
-        if(k<1) requestAnimationFrame(ripenStep);
-      };
-      setTimeout(function(){ requestAnimationFrame(ripenStep); }, 900);
-    }
     dayFrame();
     window.addEventListener("scroll", function(){
       if(!ticking){ ticking = true; requestAnimationFrame(dayFrame); }
@@ -1400,35 +1359,72 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
   }
 
 
-  /* ---------- falling leaves ----------
-     A small, slow drift behind the page. Few enough to stay calm (8 on phones,
-     14 on desktop), each with its own speed, sway and size. Negative delays start
-     them mid-fall so the sky is never empty on load. Skipped for reduced motion. */
+  /* ---------- snow ----------
+     A slow snowfall. Few enough to stay calm, each flake with its own speed,
+     sway and size; every fifth is a turning crystal, the rest soft dots.
+     Negative delays start them mid-fall so the sky is never empty on load.
+     Skipped for reduced motion. */
   var rnd = function(a,b){ return a + Math.random()*(b-a); };
-  function buildLeaves(layer, n, oMin, oMax){
-    var kinds = ["maple","oak","elm","maple"], html = "";
-    for(var li=0; li<n; li++){
-      var dur = rnd(16,28);
-      html += '<div class="leaf" style="'
-        + '--x:'+ (li/n*100 + rnd(-3,3)).toFixed(1) +'%;'
-        + '--s:'+ rnd(20,40).toFixed(0) +'px;'
+  function buildSnow(layer, n, oMin, oMax){
+    var html = "";
+    for(var i=0; i<n; i++){
+      var dur = rnd(14,26), big = i%5===0;
+      html += '<div class="flake" style="'
+        + '--x:'+ (i/n*100 + rnd(-2,2)).toFixed(1) +'%;'
+        + '--s:'+ (big ? rnd(13,22) : rnd(4,9)).toFixed(0) +'px;'
         + '--o:'+ rnd(oMin,oMax).toFixed(2) +';'
         + '--d:'+ dur.toFixed(1) +'s;'
         + '--dl:-'+ rnd(0,dur).toFixed(1) +'s;'
-        + '--dx:'+ rnd(-14,10).toFixed(1) +'vw;'
-        + '--sw:'+ rnd(2.8,5.2).toFixed(1) +'s;'
-        + '--amp:'+ rnd(14,34).toFixed(0) +'px;'
-        + '--r:'+ rnd(18,48).toFixed(0) +'deg">'
-        + '<svg viewBox="0 0 100 100"><use href="#lf-'+ kinds[li%kinds.length] +'"/></svg></div>';
+        + '--dx:'+ rnd(-8,8).toFixed(1) +'vw;'
+        + '--sw:'+ rnd(2.6,5).toFixed(1) +'s;'
+        + '--amp:'+ rnd(8,24).toFixed(0) +'px;'
+        + '--r:'+ (big ? rnd(30,90) : 0).toFixed(0) +'deg">'
+        + (big ? '<svg viewBox="0 0 100 100"><use href="#flake"/></svg>' : '<i></i>')
+        + '</div>';
     }
     layer.innerHTML = html;
   }
   var small = window.innerWidth < 700;
-  var leafLayer = document.getElementById("leaves");
-  if(leafLayer && !reduce) buildLeaves(leafLayer, small ? 9 : 16, .4, .62);
-  /* the hero is dark, so its leaves can burn brighter */
-  var heroLeaves = document.getElementById("heroLeaves");
-  if(heroLeaves && !reduce) buildLeaves(heroLeaves, small ? 8 : 14, .7, .95);
+  var snowLayer = document.getElementById("snow");
+  if(snowLayer && !reduce) buildSnow(snowLayer, small ? 16 : 30, .35, .6);
+  /* the hero is dark, so its snow can be denser and brighter */
+  var heroSnow = document.getElementById("heroSnow");
+  if(heroSnow && !reduce) buildSnow(heroSnow, small ? 26 : 48, .55, .95);
+
+  /* ---------- the lights ----------
+     Each [data-lights] strip gets a wire swagged between hang points, sized to
+     its real width, with three bulbs per swag. Rebuilt only when the width
+     actually changes. Lights are drawn with reduced motion too; they just
+     don't twinkle (CSS). */
+  var BULBS = ["#FF5A4C","#FFD25E","#5CD68A","#6CB8FF","#FF8FC4"];
+  function buildLights(el){
+    var w = Math.round(el.clientWidth || window.innerWidth), h = 46;
+    if(!w || el.__w === w) return;
+    el.__w = w;
+    var span = w < 700 ? 100 : 136, n = Math.max(2, Math.round(w/span)), s = w/n, sag = 15;
+    var d = "M0 3", bulbs = "", k = 0;
+    for(var i=0;i<n;i++){
+      var x0 = i*s;
+      d += " Q"+(x0+s/2).toFixed(1)+" "+(3+sag*2)+" "+(x0+s).toFixed(1)+" 3";
+      [0.2,0.5,0.8].forEach(function(t){
+        var x = x0 + s*t, y = 3 + 2*(1-t)*t*(sag*2);
+        bulbs += '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(k%2 ? 10 : -10)+')">'
+          + '<g class="bulb" style="color:'+BULBS[k % BULBS.length]
+          + ';--td:-'+rnd(0,3).toFixed(2)+'s;--tw:'+rnd(1.6,3.8).toFixed(2)+'s">'
+          + '<rect x="-2.6" y="-1" width="5.2" height="5.5" rx="1" fill="#33403A"/>'
+          + '<ellipse class="g" cx="0" cy="10" rx="4.2" ry="6.4" fill="currentColor"/>'
+          + '<ellipse cx="-1.4" cy="8" rx="1.1" ry="2.1" fill="rgba(255,255,255,.7)"/></g></g>';
+        k++;
+      });
+    }
+    el.innerHTML = '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'
+      + '<path class="wire" d="'+d+'"/>' + bulbs + '</svg>';
+  }
+  var strips = document.querySelectorAll("[data-lights]");
+  var lightAll = function(){ for(var i=0;i<strips.length;i++) buildLights(strips[i]); };
+  lightAll();
+  var lt;
+  window.addEventListener("resize", function(){ clearTimeout(lt); lt = setTimeout(lightAll, 150); }, {passive:true});
 
   /* duplicate ticker content for a seamless loop */
   var row = document.getElementById("tickerRow");
@@ -1445,9 +1441,9 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
   function chrome(){
     var y = window.scrollY;
     nav.classList.toggle("scrolled", y > 40);
-    /* the nav reads cream while it sits over the dark harvest hero */
+    /* the nav reads cream while it sits over the dark winter hero */
     nav.classList.toggle("on-dark", !!hero && y < hero.offsetHeight - 70);
-    /* the pencil only appears once there is something to measure */
+    /* the candy cane only appears once there is something to measure */
     prog.style.opacity = y > 40 ? 1 : 0;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (max>0 ? (y/max)*100 : 0) + "%";
@@ -1667,7 +1663,7 @@ nav.on-dark.scrolled{background:rgba(23,10,8,.55);border-color:rgba(251,235,211,
 
   /* --- hours: today's row gets a soft gold pulse once --- */
   if(today){
-    animate(today, {backgroundColor:["rgba(217,119,43,0)","rgba(217,119,43,.16)","rgba(217,119,43,0)"],
+    animate(today, {backgroundColor:["rgba(192,50,42,0)","rgba(192,50,42,.12)","rgba(192,50,42,0)"],
       duration:2600, ease:"inOutSine",
       autoplay: anime.onScroll ? anime.onScroll({target:today, enter:"bottom-=40 top", once:true}) : true});
   }

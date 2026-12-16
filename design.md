@@ -4,35 +4,21 @@ The visual and interaction language of the June's Art Nail studio site. This is
 the source of truth for the brand: extend the site by composing these tokens and
 patterns rather than inventing new ones.
 
-**Personality:** calm, warm, unhurried: the exhale after summer. One continuous
-autumn sky, one low sun, leaves that turn as you scroll, and a maple-to-moss
-palette. Almost all separation is done with hairlines and space rather than
+**Personality:** calm, warm, unhurried, and dressed for Christmas. One
+continuous winter sky, one pale low sun, snow falling behind everything, strings
+of lights, and a holly-and-pine palette. Almost all separation is done with hairlines and space rather than
 boxes or background slabs. Nothing shouts; nothing moves fast.
 
 ---
 
-## 1. The organising idea: one season, one scroll
+## 1. The organising idea: one winter day, one scroll
 
 The whole page shares a **single fixed canvas** (one sky) instead of a run of
-separately decorated sections. A single scroll-progress value (0 → 1) drives:
-
-- the **sky's** two gradient stops (`--sky-a` top, `--sky-b` bottom), from
-  late-summer gold to deep persimmon,
-- the **sun's** position along an arc, and its colour, and
-- the **leaf colour** of every branch leaf (`--leaf-now` plus a per-leaf fill).
-
-The top of the page is the last warm week of summer. By the bottom the leaves
-have gone red and brown, and the footer is the first cold night. Scrolling the
-site is one continuous story rather than a sequence of unrelated panels, and
-that continuity *is* the design.
-
-| Scroll | Sun x | Sun y | Moment |
-|---|---|---|---|
-| 0.00 | 8% | 82vh | late summer |
-| 0.25 | 29% | 35vh | early fall |
-| 0.50 | 50% | 16vh | peak colour |
-| 0.75 | 71% | 35vh | turning |
-| 1.00 | 92% | 82vh | late autumn → first cold night (footer) |
+separately decorated sections. A single scroll-progress value (0 → 1) drives
+the **sky's** two gradient stops (`--sky-a`, `--sky-b`) and the **sun's**
+position and colour along an arc. The top of the page is a bright snowy
+morning; by the bottom it is a soft lilac dusk, and the footer is the snowy
+night.
 
 Arc: `x = 8 + p*84` (%), `y = 82 − sin(π·p)*66` (vh).
 
@@ -62,62 +48,46 @@ uppercase eyebrow above each one was removed; only the hero keeps one.
 
 ### The canvas
 
-An autumn sky that deepens as you scroll. Every stop stays high-luminance
+A winter sky that cools to dusk as you scroll. Every stop stays high-luminance
 (see §7). Keyframes live in the `DAY` array in the script:
 
 | p | Sky top | Sky bottom | Moment |
 |---|---|---|---|
-| 0.00 | `rgb(252,232,198)` | `rgb(250,219,180)` | late summer |
-| 0.34 | `rgb(251,226,188)` | `rgb(249,214,172)` | early fall |
-| 0.62 | `rgb(249,218,178)` | `rgb(247,206,165)` | peak colour |
-| 1.00 | `rgb(246,204,160)` | `rgb(242,190,146)` | late autumn |
+| 0.00 | `rgb(244,246,247)` | `rgb(236,241,244)` | snowy morning |
+| 0.40 | `rgb(240,244,247)` | `rgb(230,237,243)` | midday frost |
+| 0.75 | `rgb(238,238,244)` | `rgb(229,228,239)` | afternoon |
+| 1.00 | `rgb(236,232,240)` | `rgb(226,220,234)` | lilac dusk |
 
-The footer is `--night #1E130D`: a cold bark-brown night, not neutral black.
+The footer is `--night #0B1622`: a deep winter navy.
 
-### The autumn palette
+### The holiday palette
 
-**Graphic** colours: bars, dots, rules, leaves.
-
-| Token | Hex | |
-|---|---|---|
-| `--maple` | `#B4441F` | the signature (accent) |
-| `--pumpkin` | `#D9772B` | warm orange |
-| `--cranberry` | `#8E2C3A` | deep red |
-| `--moss` | `#6F7A3A` | the last green |
-| `--gold` | `#D9A534` | ticker dots |
-| `--bark` | `#6E3F24` | branch stems |
-| `--harvest` | `#F2C48D` | type on the night footer |
-
-### Text-safe partners
+| Token | Hex | Text-safe partner | |
+|---|---|---|---|
+| `--holly` | `#C0322A` | `--holly-ink #A12720` | the signature (accent) |
+| `--pine` | `#2E6B4A` | `--pine-ink #1F5139` | evergreen |
+| `--gold` | `#C9962B` | `--gold-ink #7A5712` | tinsel, ribbon |
+| `--berry` | `#8E1F2F` | `--berry-ink #7C1B29` | deep red |
+| `--frost` | `#A9C2D3` | — | snow on the light sky |
+| `--tinsel` | `#F3D58F` | — | type on the night footer |
 
 **Small text uses the `-ink` value; graphics use the plain one.**
-
-| Token | Hex | On deepest sky |
-|---|---|---|
-| `--maple-ink` | `#8C3115` | 4.89:1 |
-| `--cranberry-ink` | `#7C2433` | 5.82:1 |
-| `--pumpkin-ink` | `#7E3D0D` | ≥4.5:1 |
-| `--moss-ink` | `#4B5522` | 4.79:1 |
-| `--bark-ink` | `#6E3F24` | 5.23:1 |
 
 ### Neutrals & roles
 
 | Token | Hex | Role |
 |---|---|---|
-| `--ink` | `#2A1A12` | primary text |
-| `--ink-soft` | `#4A362A` | secondary text |
-| `--muted` | `#553F31` | tertiary text, deliberately dark (see §7) |
-| `--line` | `rgba(58,32,18,.13)` | hairlines, the main separator |
-| `--accent` | = `--maple` | large type, graphic marks |
-| `--accent-deep` | = `--maple-ink` | interactive: fills, links, focus |
+| `--ink` | `#16231D` | primary text (pine-black) |
+| `--ink-soft` | `#2F3D36` | secondary text |
+| `--muted` | `#45524B` | tertiary text, deliberately dark (see §7) |
+| `--line` | `rgba(16,34,28,.13)` | hairlines, the main separator |
+| `--accent` | = `--holly` | large type, graphic marks |
+| `--accent-deep` | = `--holly-ink` | interactive: fills, links, focus |
 
-Surfaces (cards, gallery mats, nav, voucher) use a warm near-white
-(`#FFFAF1` / `rgba(255,250,240,…)`), not pure white. Shadows are tinted toward
-bark (`rgba(58,32,18,…)`).
+Shadows are tinted toward pine (`rgba(16,34,28,…)`).
 
 **Categorical coding** (services and menu cards):
-Manicures → cranberry · Pedicures → pumpkin · Gel & sets → maple · Waxing → moss.
-The markup passes the `-ink` variants because those vars colour small labels.
+Manicures → holly · Pedicures → gold · Gel & sets → berry · Waxing → pine.
 
 ### Usage rules
 
@@ -188,37 +158,29 @@ baseline like book type. Anything columnar — `.hours`, `.facts`, `.voucher dd`
 | **Voucher** `.voucher` | Translucent white panel with a blur — the Wednesday offer's anchor. |
 | **Hours** | A `.glass` panel. **`.glass` supplies no padding of its own** — the list must provide it (`.3rem clamp(1.15rem,2.2vw,1.6rem)`) or rows sit flush against the panel edge. |
 | **Footer** | `--night`. The first cold night; the story's full stop. |
-| **Branches** `.botanical` | Autumn branches whose leaves change colour with the season (§6b). |
-| **Falling leaves** `.leaves` | A slow background drift; each leaf ripens as it falls (§6b). |
+| **Botanicals** `.botanical` | Self-drawing holly wreath, holly sprig and gold-foil doodles (§6b). |
+| **Snow** `.snow` | A slow background snowfall (§6b). |
 
-### 6b. Branches and falling leaves
+### 6b. Botanicals and snow
 
-**Branches** `.botanical`: two autumn branches framing the hero, a large
-maple-leaf outline in the intro gutter, a leafy twig in the visit gutter, and
-one small leaf on the footer's night edge. Leaf shapes (`#lf-maple`, `#lf-oak`,
-`#lf-elm`) are `<symbol>`s in one sprite at the top of `<body>`.
+**Botanicals** `.botanical`: a holly wreath in the intro gutter, a holly sprig
+in the visit gutter, and a gold-foil star and snowflake on the Wednesday card.
+Stems and rings use the painted-stroke idiom: **every path carries
+`pathLength="100"`**, so one `stroke-dasharray:100` draws them all, and
+`.d2–.d5` stagger the parts. Holly leaves (`#holly`) and berries (`.lf.berry`)
+are filled shapes that unfold after the stem.
 
-- Stems use the painted-stroke idiom: **every path carries `pathLength="100"`**,
-  so one `stroke-dasharray:100` draws them all, and `.d2–.d5` stagger the parts.
-- Leaves (`.lf`) are filled `<use>`s. JS sets each one's fill from the
-  **season ramp** (green `#8E9B3F` → gold → amber → pumpkin → maple red →
-  crimson → brown `#7A4228`). Input is `ripen + scrollProgress` plus that
-  leaf's own `data-o` offset, so a branch turns unevenly, like a real tree.
-- On load, `ripen` eases from 0 to 0.24 over ~6s, so the hero leaves visibly
-  turn from green to gold before anyone scrolls.
+**Snow** `.snow`: a fixed layer at `z-index:-1`. JS builds 30 flakes (16 on
+phones): soft dots, with every fifth a turning six-armed crystal (`#flake`).
+Frost-blue on the light sky, white in the hero. Transform-only animation;
+with reduced motion the layer is never built and is `display:none`.
 
-**Falling leaves** `.leaves`: a fixed layer at `z-index:-1`. JS builds 16 (9
-on phones), each with its own speed (18–30s), sway, size and opacity (.4–.62).
-Every leaf **ripens while it falls** through a `leaf-ripen` keyframe on
-`fill`. Negative delays start them mid-fall. Transform-only animation. With
-reduced motion the layer is never built and is `display:none`.
-
-Two rules keep the branches from becoming clutter:
+Two rules keep them from becoming clutter:
 
 1. **They live in gutters, never over copy.** Below ~1240px there is no gutter,
    so `.b-intro` and `.b-visit` are `display:none`.
 2. **They are armed by `.motion-ok`, not `.anim-ready`** (see §8). Unarmed,
-   they render fully drawn and fully leafed, which is the correct fallback.
+   they render fully drawn, which is the correct fallback.
 
 ---
 
@@ -242,17 +204,15 @@ Measured worst cases across the whole scroll (all AA-passing):
 
 | Pair | Worst |
 |---|---|
-| `--ink` on deepest sky | 10.01:1 |
-| `--muted` on deepest sky | 5.86:1 |
-| `--muted` directly over the sun | 7.15:1 |
-| `--maple-ink` (accent text) on deepest sky | 4.89:1 |
-| `--maple` (large display type only) on deepest sky | 3.32:1 |
-| white on `--accent-deep` fill | 8.19:1 |
-| white on the night footer | 18.19:1 |
-| `--harvest` on the night footer | 11.31:1 |
+| `--muted` on deepest sky | 6.1:1 |
+| `--holly-ink` (accent text) on deepest sky | 5.5:1 |
+| `--gold-ink` on deepest sky | 4.9:1 |
+| `--holly` (large display type only) on deepest sky | 4.2:1 |
+| white on `--accent-deep` fill | 7.4:1 |
+| cream type on the holly ticker band | 5.3:1 |
 
 Decorative layers are `aria-hidden`, `pointer-events:none`, and painted at
-negative z-index beneath all content. Falling leaves stay small and at most 0.62
+negative z-index beneath all content. Snowflakes stay small and at most 0.6
 opacity so text they drift behind stays legible.
 
 **Re-measure after any color change.** Both regressions found so far (a 4.17:1
@@ -344,32 +304,33 @@ both withheld, and CSS forces `.reveal`, `.fade-up` and `.w` visible.
 
 ---
 
-## 10. The harvest layer (fall, back to school)
+## 10. The holiday layer (Christmas)
 
-The fall season runs the page as a series of distinct worlds, and each one is
-deliberately different: a dark harvest dusk, a pumpkin band, a chalkboard, warm
-paper and flannel, a notebook page, then night. The CSS sits in one block at
-the end of the stylesheet (`HARVEST — the second fall layer`), so the season
-can be lifted out later.
+The season runs the page as a string of winter scenes. The CSS sits in one block
+at the end of the stylesheet (`HOLIDAY — the Christmas layer`), so the season
+can be lifted out afterwards. The fall harvest layer it replaced is in git
+history (commit `93514c6`).
 
 | Piece | What it is |
 |---|---|
-| **Hero dusk** `.hero-sky` | Its own sky: `#140807` → `#6E2911` with an ember glow at the horizon, a scatter of breathing stars, and a harvest `.moon`. Type turns cream (`--cream #FBEBD3`), the accent becomes `--glow #F29A4A`, and the nav gets `.on-dark` while it is over the hero. |
-| **Hero leaves** `.hero-leaves` | A second falling-leaf layer inside the hero (14, or 8 on phones) at higher opacity with a soft glow. |
-| **Handwritten note** `.hand-note` | "hello, sweater weather" in `--hand` (Homemade Apple), `aria-hidden`, pinned to the headline. It is the only new copy on the page. |
-| **Pumpkin patch** `.patch` | A hill silhouette, a cluster of pumpkins, and a stack of schoolbooks with an apple and a pencil. |
-| **Pumpkins** `#pk` | One symbol: five ribs share a radial gradient. `--pkf` swaps it for `#pkO` orange, `#pkW` white, `#pkR` red, or `#pkG` green gourd. They appear in the patch, the services header and the footer step. |
-| **Pumpkin band** `.ticker` | Solid `--ember #E0702A` with dark type (5.49:1). |
-| **Chalkboard** `.promo-in` | A slate board (`--board #1E2A24`) with chalk dust, a wood frame, a chalk ledge, and self-drawing chalk doodles (`.botanical.chalk`). |
-| **Index card** `.voucher` | Ruled paper with a red margin line and striped tape. It uses the `rotate` property rather than `transform`, so anime.js entrances compose with it. |
-| **Flannel** `.services` | A two-axis plaid at 6% over warm paper. |
-| **Menu cards** `.mcard` | Index cards at slight alternating angles. The coloured `.bar` became a strip of tape. |
-| **Polaroids** `.piece` | Plaid tape on top, with the caption in the handwritten face. |
-| **Pumpkin spice latte** `.psl` | A cup beside "Plan your visit", with steam that rises (static when reduced motion is on). |
-| **Notebook hours** `.hours` | Ruled lines, a red margin, three punched holes, today's row circled in red pencil, and an apple on the corner. |
-| **Pencil** `.progress` | The scroll progress bar is a yellow pencil with an eraser and a sharpened tip. It is hidden at the top of the page. |
+| **Hero night** `.hero-sky` | Navy `#060E18` → `#1D3A55` with a faint warm glow at the horizon, breathing stars and a pale winter `.moon`. Type turns cream (`--cream #F6F1E6`), the accent becomes `--glow #F2C66D`, and the nav gets `.on-dark` while it is over the hero. |
+| **Hero snow** `.hero-snow` | A second, denser snowfall inside the hero (48, or 26 on phones), white with a soft glow. |
+| **Lights** `.lights[data-lights]` | Strings of bulbs that trim the hero top and the footer. JS draws a swagged wire to the strip's real width with three bulbs per swag; each bulb glows and twinkles on its own clock (still lit, not twinkling, with reduced motion). |
+| **Handwritten note** `.hand-note` | "'tis the season" in `--hand` (Homemade Apple), `aria-hidden`, pinned to the headline. |
+| **Snowbank** `.snowbank` | Two snowy hills, a lit Christmas tree with a star and twinkling bulbs, presents under it, and a snowman family. |
+| **Snowman** `#snowman` | One symbol; `--scarf` and `--band` recolour the scarf and hatband. Appears in the hero and on the footer step. |
+| **Presents** `#gift` | One symbol; `--gb` is the paper, `--gr` the ribbon. Under the tree, beside the services heading and in the footer. |
+| **Holly band** `.ticker` | Solid `--holly` with cream type (5.2:1) and a candy-cane stripe along its top edge. |
+| **Holiday card** `.promo-in` | The Wednesday special on a pine-green card (`--card #173A2A`) in a gold foil frame with an inner gold hairline, a red bow on the top edge, and self-drawing foil doodles (`.botanical.foil`). |
+| **Gift tag** `.voucher` | Cream paper with a thin red inner rule and candy-cane tape. It uses the `rotate` property rather than `transform`, so anime.js entrances compose with it. |
+| **Plaid** `.services` | A red-and-green two-axis plaid at ~6% over warm paper. |
+| **Menu cards** `.mcard` | Cards at slight alternating angles, taped up with a candy stripe in each category colour. |
+| **Gallery** `.piece` | Tartan tape on top, caption in the handwritten face. |
+| **Cocoa** `.cocoa` | A red mug with marshmallows beside "Plan your visit"; steam rises (static with reduced motion). |
+| **Holiday-card hours** `.hours` | Cream card with a double green-and-red inner border, today's row circled in red pencil, and a holly sprig on the corner. |
+| **Candy cane** `.progress` | The scroll progress bar is a red-and-white candy stripe, hidden at the top of the page. |
+| **Footer** | A snowdrift scalloped along its top edge, a string of lights, and a snowman with presents on the step. |
 
-Legibility: cream on the hero dusk is at least 9.0:1 (at the horizon), chalk on the board is
-12.96:1, dark ink on the `--glow` button is 7.57:1, and dark ink on the pumpkin band
-is 5.49:1. The moon is placed clear of the copy at every width (on phones it
-rises over the patch). Collisions are measured, not eyeballed.
+Legibility: cream on the hero night is well above 10:1, cream on the pine card
+is above 10:1, dark ink on the `--glow` button is above 9:1. Decorations in the
+hero sit on the snowbank, clear of the copy at every width.
