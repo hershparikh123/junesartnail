@@ -104,19 +104,26 @@ Manicures → holly · Pedicures → gold · Gel & sets → berry · Waxing → 
 
 | Token | Stack | Use |
 |---|---|---|
-| `--serif` | **Fraunces**, Georgia, serif | display headings, italic emphasis |
+| `--serif` | **Young Serif**, Georgia, serif | display headings, service names, the address, the ticker |
 | `--sans` | **Instrument Sans**, Arial, sans-serif | body, UI, labels |
+| `--logo` | **Fraunces** italic | the wordmark only, matching the business card |
+| `--hand` | **Homemade Apple** | handwritten notes, captions, the signature |
 
-Fraunces is loaded as a **variable font with its `SOFT` and `WONK` axes**, not
-the default instance. Display type is set at `"opsz" 144, "SOFT" 26` — the high
-optical size gives a finer, higher-contrast cut; the softened terminals keep it
-from turning brittle at scale. Italic emphasis adds `"WONK" 1` for the alternate
-single-storey forms.
+Young Serif replaced Fraunces as the display face. A hairline Fraunces set light,
+tracked tight, with an italic accent word, is the default look of AI-generated
+pages; Young Serif is a sturdy one-weight serif with the feel of an old shop sign
+or a vintage holiday card. Because it has **one weight and no italic**, emphasis
+is carried by colour (and the painted stroke), never by a synthesized slant or
+bold. It is heavy and wide, so display sizes sit smaller and track looser than a
+hairline serif would (`-.012em` to `-.018em`, never tighter).
 
-Display sits at **weights 290–340**. The rule is that display type earns its
-scale by being set finely — light weight, tight tracking (`-.03em` at section
-level, `-.035em` on the hero, never past the `-.04em` floor) — rather than by
-being merely large.
+| Role | Spec |
+|---|---|
+| Hero `h1` | `clamp(2.5rem, 6.2vw, 5.1rem)`, line-height 1.08, `-.018em` |
+| Promo `h2` | `clamp(2.2rem, 4.4vw, 3.7rem)` |
+| Section `h2.title` | `clamp(2rem, 4.2vw, 3.3rem)`, line-height 1.1, `-.012em` |
+| Body | `16.75px`, `line-height:1.78` |
+| Label / meta | `9.5–11px`, `.22–.34em` tracking, uppercase, 700 |
 
 **Numerals:** body prose uses `oldstyle-nums proportional-nums`, which sit on the
 baseline like book type. Anything columnar — `.hours`, `.facts`, `.voucher dd`,
